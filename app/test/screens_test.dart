@@ -301,6 +301,27 @@ void main() {
     await _shoot('claro_duvida_com_pulado');
   });
 
+  testWidgets('se a gravação falha, avisa e o item continua em aberto', (
+    tester,
+  ) async {
+    final store = FakeStore([_travel])..broken = true;
+    await _open(tester, store);
+    await tester.tap(find.text('Viagem'));
+    await tester.pumpAndSettle();
+    await _hold(tester);
+    expect(
+      find.text('Não deu para gravar. Confira este item de novo.'),
+      findsOneWidget,
+    );
+    expect(find.text('Puxe a janela para baixo.'), findsOneWidget);
+    await _shoot('claro_falha');
+    store.broken = false;
+    await tester.tap(find.text('Entendi'));
+    await tester.pumpAndSettle();
+    await _hold(tester);
+    expect(store.departure!.steps.first.outcome, Outcome.done);
+  });
+
   testWidgets('sem registro, a dúvida não inventa resposta', (tester) async {
     await _open(tester, FakeStore([]));
     expect(find.text('Criar a primeira lista'), findsOneWidget);

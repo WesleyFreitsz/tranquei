@@ -65,6 +65,6 @@ O GitHub Actions confere formatação, análise e testes e gera o APK de depura�
 | `workmanager` | apagar fotos vencidas | MIT |
 | `path`, `path_provider` | pasta privada das fotos | BSD-3 |
 
-Fontes Sansita e Atkinson Hyperlegible, com as licenças em `app/assets/fonts`. O app lista as licenças de tudo em Ajustes.
+Fontes Sansita e Atkinson Hyperlegible, com as licenças em `app/assets/fonts`. O app lista as licenças de tudo em Ajustes. Entre as dependências indiretas, só três saem do grupo BSD, MIT e Apache: `dbus`, `geoclue` e `gsettings`, MPL-2.0, usadas pelos pacotes apenas no Linux.
 
 Projeto de portfólio, sem fins comerciais.
