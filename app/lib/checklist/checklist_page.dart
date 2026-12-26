@@ -71,17 +71,7 @@ class ChecklistsPage extends StatelessWidget {
   );
 
   void _edit(BuildContext context, Checklist checklist) => Navigator.of(context)
-      .push(
-        pageRoute<void>(ChecklistPage(state: state, checklist: checklist)),
-      );
-}
-
-String describeWeekdays(Set<int> weekdays) {
-  if (weekdays.isEmpty || weekdays.length == 7) return 'qualquer dia';
-  return joinNames([
-    for (var day = 1; day <= 7; day++)
-      if (weekdays.contains(day)) weekdayNames[day - 1],
-  ]);
+      .push(pageRoute<void>(ChecklistPage(state: state, checklist: checklist)));
 }
 
 class _ChecklistPlate extends StatelessWidget {
@@ -101,18 +91,14 @@ class _ChecklistPlate extends StatelessWidget {
       onPressed: onPressed,
       builder: (context, pressed) => PlateSurface(
         pressed: pressed,
-        child: Align(
-          alignment: Alignment.centerLeft,
-          widthFactor: 1,
-          heightFactor: 1,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(checklist.name, style: text.titleLarge),
-              const SizedBox(height: 4),
-              Text(summary, style: text.bodySmall),
-            ],
-          ),
+        alignment: Alignment.centerLeft,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(checklist.name, style: text.titleLarge),
+            const SizedBox(height: 4),
+            Text(summary, style: text.bodySmall),
+          ],
         ),
       ),
     );
@@ -120,7 +106,11 @@ class _ChecklistPlate extends StatelessWidget {
 }
 
 class ChecklistPage extends StatefulWidget {
-  const ChecklistPage({super.key, required this.state, required this.checklist});
+  const ChecklistPage({
+    super.key,
+    required this.state,
+    required this.checklist,
+  });
 
   final AppState state;
   final Checklist checklist;
@@ -415,17 +405,13 @@ class _ItemPlate extends StatelessWidget {
       onPressed: onPressed,
       builder: (context, pressed) => PlateSurface(
         pressed: pressed,
-        child: Align(
-          alignment: Alignment.centerLeft,
-          widthFactor: 1,
-          heightFactor: 1,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(item.name, style: text.labelLarge),
-              if (traits.isNotEmpty) Text(traits, style: text.bodySmall),
-            ],
-          ),
+        alignment: Alignment.centerLeft,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(item.name, style: text.labelLarge),
+            if (traits.isNotEmpty) Text(traits, style: text.bodySmall),
+          ],
         ),
       ),
     );

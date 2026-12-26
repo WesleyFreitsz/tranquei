@@ -135,9 +135,8 @@ class _ProblemNotice extends StatelessWidget {
                     liveRegion: true,
                     child: Text(
                       problem,
-                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        color: palette.wallTop,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge!
+                          .copyWith(color: palette.wallTop),
                     ),
                   ),
                   const SizedBox(height: 12),

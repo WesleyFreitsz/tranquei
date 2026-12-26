@@ -164,11 +164,7 @@ class _SofaPainter extends CustomPainter {
     cushion(Rect.fromLTRB(width * .1, seat, width * .5, seat + 62), 14, 4);
     cushion(Rect.fromLTRB(width * .5, seat, width * .9, seat + 62), 14, 4);
     cushion(Rect.fromLTRB(6, seat - 44, width * .12, seat + 68), 16, 6);
-    cushion(
-      Rect.fromLTRB(width * .88, seat - 44, width - 6, seat + 68),
-      16,
-      6,
-    );
+    cushion(Rect.fromLTRB(width * .88, seat - 44, width - 6, seat + 68), 16, 6);
   }
 
   @override
@@ -230,15 +226,18 @@ class _CatsPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final spots = _spots(size, cats.length);
     for (final (index, spot) in spots.indexed) {
-      final scale = math.min(spot.width / 104, (spot.height - 52) / 122);
+      final scale = math.min(spot.width / 112, (spot.height - 52) / 122);
       final settle = settled[index].value;
       final squash = 1 - math.sin(settle.clamp(0.0, 1.0) * math.pi) * .1;
       final base = Offset(spot.center.dx, spot.bottom - 40);
       canvas
         ..save()
         ..translate(base.dx, base.dy)
-        ..scale(scale / squash, scale * squash * (1 + (settle - 1).clamp(0.0, 1.0)))
-        ..translate(-50, -118);
+        ..scale(
+          scale / squash,
+          scale * squash * (1 + (settle - 1).clamp(0.0, 1.0)),
+        )
+        ..translate(-58, -118);
       _paintCat(canvas, _coats[index % _coats.length], settle, index);
       canvas.restore();
       _paintName(canvas, spot, cats[index]);
@@ -440,7 +439,7 @@ class _CatsPainter extends CustomPainter {
     final done = cat.confirmedAt != null;
     final plate = RRect.fromRectAndRadius(
       Rect.fromCenter(
-        center: Offset(spot.center.dx, spot.bottom - 14),
+        center: Offset(spot.center.dx - 4, spot.bottom - 14),
         width: math.min(spot.width - 8, 132),
         height: 30,
       ),

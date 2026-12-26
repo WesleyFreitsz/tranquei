@@ -15,7 +15,13 @@ Paint brassPaint(Rect rect) => Paint()
   ..shader = const LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [_brassLight, _brass, Color(0xFFB27F2B), Color(0xFFF1CE80), _brassDark],
+    colors: [
+      _brassLight,
+      _brass,
+      Color(0xFFB27F2B),
+      Color(0xFFF1CE80),
+      _brassDark,
+    ],
     stops: [0, .28, .56, .78, 1],
   ).createShader(rect);
 
@@ -34,7 +40,9 @@ void bevel(
   double strength = .6,
   bool sunken = false,
 }) {
-  final lit = const Color(0xFFFFFFFF).withValues(alpha: strength);
+  final lit = const Color(
+    0xFFFFFFFF,
+  ).withValues(alpha: sunken ? strength * .35 : strength);
   final dark = const Color(0xFF000000).withValues(alpha: strength * .7);
   canvas.drawRRect(
     shape.deflate(width / 2),
@@ -79,7 +87,9 @@ void paintWood(
   final breadth = upright ? rect.width : rect.height;
   for (var y = 0.0; y < breadth; y += 1.5 + random.nextDouble() * 5) {
     final sway = random.nextDouble() * 10 - 5;
-    final tone = random.nextDouble() < .6 ? palette.woodDark : palette.woodLight;
+    final tone = random.nextDouble() < .6
+        ? palette.woodDark
+        : palette.woodLight;
     canvas.drawPath(
       Path()
         ..moveTo(-4, y)
@@ -138,21 +148,56 @@ void paintScrew(Canvas canvas, Offset center, double radius, double angle) {
     );
 }
 
+void paintLamp(
+  Canvas canvas,
+  Offset center,
+  Palette palette, {
+  required bool lit,
+}) {
+  if (lit) {
+    canvas.drawCircle(
+      center,
+      8,
+      Paint()
+        ..color = palette.sun.withValues(alpha: .75)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+    );
+  }
+  canvas
+    ..drawCircle(
+      center,
+      4.5,
+      Paint()..color = lit ? const Color(0xFFE08600) : const Color(0x00000000),
+    )
+    ..drawCircle(
+      center,
+      4.5,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = lit ? const Color(0xFFFFE2A0) : palette.inkSoft,
+    );
+}
+
 Path keyPath(Rect box) {
   Offset at(double x, double y) =>
       Offset(box.left + box.width * x, box.top + box.height * y);
   final unit = box.width;
   Path circle(double x, double y, double radius) =>
-      Path()
-        ..addOval(Rect.fromCircle(center: at(x, y), radius: unit * radius));
-  Path bar(double left, double top, double right, double bottom, double round) =>
-      Path()
-        ..addRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromPoints(at(left, top), at(right, bottom)),
-            Radius.circular(unit * round),
-          ),
-        );
+      Path()..addOval(Rect.fromCircle(center: at(x, y), radius: unit * radius));
+  Path bar(
+    double left,
+    double top,
+    double right,
+    double bottom,
+    double round,
+  ) => Path()
+    ..addRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromPoints(at(left, top), at(right, bottom)),
+        Radius.circular(unit * round),
+      ),
+    );
   final solid = [
     circle(.27, .19, .26),
     circle(.73, .19, .26),
@@ -163,19 +208,10 @@ Path keyPath(Rect box) {
     bar(.5, .74, .9, .81, .03),
     bar(.5, .86, .8, .94, .03),
   ].reduce((a, b) => Path.combine(PathOperation.union, a, b));
-  return Path.combine(
-    PathOperation.difference,
-    solid,
-    circle(.5, .13, .13),
-  );
+  return Path.combine(PathOperation.difference, solid, circle(.5, .13, .13));
 }
 
-void paintKey(
-  Canvas canvas,
-  Rect box,
-  Palette palette, {
-  double lift = 7,
-}) {
+void paintKey(Canvas canvas, Rect box, Palette palette, {double lift = 7}) {
   final path = keyPath(box);
   castShadow(canvas, path, lift, palette);
   canvas

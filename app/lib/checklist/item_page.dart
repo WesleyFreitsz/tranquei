@@ -33,8 +33,7 @@ class _ItemPageState extends State<ItemPage> {
   late bool _wantsPhoto = widget.item?.wantsPhoto ?? false;
   bool _removed = false;
 
-  bool get _hasParts =>
-      _gesture == Gesture.pocket || _gesture == Gesture.cats;
+  bool get _hasParts => _gesture == Gesture.pocket || _gesture == Gesture.cats;
 
   @override
   void dispose() {
@@ -112,10 +111,7 @@ class _ItemPageState extends State<ItemPage> {
                   const SizedBox(height: 28),
                   Semantics(
                     header: true,
-                    child: Text(
-                      'Gesto para confirmar',
-                      style: text.titleLarge,
-                    ),
+                    child: Text('Gesto para confirmar', style: text.titleLarge),
                   ),
                   const SizedBox(height: 12),
                   for (final MapEntry(key: gesture, value: name)

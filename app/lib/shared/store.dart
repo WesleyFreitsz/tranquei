@@ -45,10 +45,8 @@ class Store {
       Checklist.fromJson(_decode(row['body'])),
   ];
 
-  Future<void> saveChecklist(Checklist checklist) => _put('checklist', {
-    'id': checklist.id,
-    'body': jsonEncode(checklist),
-  });
+  Future<void> saveChecklist(Checklist checklist) =>
+      _put('checklist', {'id': checklist.id, 'body': jsonEncode(checklist)});
 
   Future<void> deleteChecklist(int id) =>
       _db.delete('checklist', where: 'id = ?', whereArgs: [id]);
@@ -84,10 +82,7 @@ class Store {
     final home = settings.home;
     await _set('photoDays', settings.photoDays);
     await _set('reminder', settings.reminder.name);
-    await _set(
-      'home',
-      home == null ? null : [home.latitude, home.longitude],
-    );
+    await _set('home', home == null ? null : [home.latitude, home.longitude]);
   }
 
   Future<DateTime?> lastExit() async {

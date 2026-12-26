@@ -8,11 +8,7 @@ import '../../shared/theme.dart';
 import '../departure.dart';
 
 class PocketGesture extends StatefulWidget {
-  const PocketGesture({
-    super.key,
-    required this.things,
-    required this.onThing,
-  });
+  const PocketGesture({super.key, required this.things, required this.onThing});
 
   final List<Part> things;
   final ValueChanged<int> onThing;
@@ -134,8 +130,12 @@ const _perRow = 4;
 
 int _rowsFor(int count) => (count / _perRow).ceil();
 
-Rect _trayRect(Size size) =>
-    Rect.fromLTWH(12, 8, size.width - 24, size.height * .5 - 8);
+Rect _trayRect(Size size, int count) {
+  final width = size.width - 24;
+  final row = width / math.min(_perRow, count) + 24;
+  final height = math.min(_rowsFor(count) * row + 24, size.height * .55);
+  return Rect.fromLTWH(12, (size.height * .56 - height) / 2, width, height);
+}
 
 Rect _pocketRect(Size size) => Rect.fromLTWH(
   size.width * .16,
@@ -145,7 +145,7 @@ Rect _pocketRect(Size size) => Rect.fromLTWH(
 );
 
 List<Rect> _traySpots(Size size, int count) {
-  final tray = _trayRect(size).deflate(12);
+  final tray = _trayRect(size, count).deflate(12);
   final height = tray.height / _rowsFor(count);
   return [
     for (var index = 0; index < count; index++)
@@ -171,7 +171,7 @@ class _TrayPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final tray = _trayRect(size);
+    final tray = _trayRect(size, count);
     paintBeam(canvas, tray, palette, seed: 51, radius: 14, lift: 9);
     final well = RRect.fromRectAndRadius(
       tray.deflate(11),
@@ -224,7 +224,8 @@ class _ThingsPainter extends CustomPainter {
       final target = Offset(pocket.center.dx + column, pocket.top + 16);
       final start = _art(spot).center + from[index];
       final center = Offset.lerp(start, target, t.clamp(0.0, 1.2))!;
-      final scale = 1 + (side / _art(spot).shortestSide - 1) * t.clamp(0.0, 1.0);
+      final scale =
+          1 + (side / _art(spot).shortestSide - 1) * t.clamp(0.0, 1.0);
       _paintThing(
         canvas,
         things[index].name,
@@ -256,9 +257,9 @@ class _ThingsPainter extends CustomPainter {
   }
 
   Rect _art(Rect spot) {
-    final side = math.min(spot.width - 6, spot.height - 34);
+    final side = math.min(spot.width - 4, spot.height - 30);
     return Rect.fromCenter(
-      center: Offset(spot.center.dx, spot.top + (spot.height - 28) / 2),
+      center: Offset(spot.center.dx, spot.center.dy - 14),
       width: side,
       height: side,
     );
@@ -267,7 +268,7 @@ class _ThingsPainter extends CustomPainter {
   void _paintName(Canvas canvas, Rect spot, String name) => paintLabel(
     canvas,
     name,
-    Offset(spot.center.dx, spot.bottom - 13),
+    Offset(spot.center.dx, _art(spot).bottom + 14),
     spot.width,
     text.copyWith(
       fontSize: 16,

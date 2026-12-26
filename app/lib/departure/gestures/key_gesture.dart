@@ -219,17 +219,12 @@ class _LockPainter extends CustomPainter {
       );
     final bow = Path.combine(
       PathOperation.difference,
-      Path()
-        ..addRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromCenter(
-              center: const Offset(0, 14),
-              width: 46,
-              height: 124,
-            ),
-            const Radius.circular(23),
-          ),
+      Path()..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: const Offset(0, 14), width: 46, height: 124),
+          const Radius.circular(23),
         ),
+      ),
       Path()..addOval(
         Rect.fromCenter(center: const Offset(0, 54), width: 20, height: 20),
       ),
@@ -286,11 +281,7 @@ class _LockPainter extends CustomPainter {
     canvas.drawRRect(tag, Paint()..color = palette.enamel);
     bevel(canvas, tag, strength: .5);
     canvas
-      ..drawCircle(
-        const Offset(0, 40),
-        3,
-        Paint()..color = palette.enamelDeep,
-      )
+      ..drawCircle(const Offset(0, 40), 3, Paint()..color = palette.enamelDeep)
       ..save()
       ..translate(-9, 50)
       ..scale(.18)
@@ -304,5 +295,6 @@ class _LockPainter extends CustomPainter {
 }
 
 extension on Offset {
-  Offset rotated(double angle) => Offset.fromDirection(direction + angle, distance);
+  Offset rotated(double angle) =>
+      Offset.fromDirection(direction + angle, distance);
 }

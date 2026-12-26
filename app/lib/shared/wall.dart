@@ -136,12 +136,16 @@ class PageHeader extends StatelessWidget {
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(
-              title,
-              style: Theme.of(context).textTheme.headlineMedium,
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.3,
+              child: Text(
+                title,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
           ),
         ),
+        const SizedBox(width: 12),
         ?trailing,
       ],
     ),

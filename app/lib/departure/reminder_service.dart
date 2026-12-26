@@ -109,10 +109,7 @@ class ReminderService {
     await fences.createGeofence(
       Geofence(
         id: _homeFence,
-        location: Location(
-          latitude: home.latitude,
-          longitude: home.longitude,
-        ),
+        location: Location(latitude: home.latitude, longitude: home.longitude),
         radiusMeters: _homeRadius,
         triggers: const {GeofenceEvent.exit},
         iosSettings: const IosGeofenceSettings(),
@@ -133,7 +130,8 @@ class ReminderService {
       await _notifications.zonedSchedule(
         id: _firstTimedNotification + index,
         title: 'Já vai sair?',
-        body: 'Confere a lista ${reminder.checklist.name} antes. Leva uns 20 segundos.',
+        body:
+            'Confere a lista ${reminder.checklist.name} antes. Leva uns 20 segundos.',
         scheduledDate: tz.TZDateTime.from(reminder.at, tz.UTC),
         notificationDetails: _details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,

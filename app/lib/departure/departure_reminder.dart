@@ -6,8 +6,7 @@ const _signalJitter = Duration(minutes: 10);
 
 bool coversExit(Departure departure, DateTime exitAt) {
   final finishedAt = departure.finishedAt;
-  return finishedAt != null &&
-      exitAt.difference(finishedAt) <= departureWindow;
+  return finishedAt != null && exitAt.difference(finishedAt) <= departureWindow;
 }
 
 List<String> missingOnExit({
@@ -39,9 +38,7 @@ List<String> missingOnExit({
   }
   final items = checklistForDay(checklists, exitAt.weekday)?.items ?? const [];
   final critical = items.where((item) => item.critical);
-  return [
-    for (final item in critical.isEmpty ? items : critical) item.name,
-  ];
+  return [for (final item in critical.isEmpty ? items : critical) item.name];
 }
 
 typedef TimedReminder = ({DateTime at, Checklist checklist});

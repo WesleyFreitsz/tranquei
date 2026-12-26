@@ -91,11 +91,7 @@ class AppState extends ChangeNotifier {
           await _reminders.watchHome(home);
         }
         await _saveSettings(
-          Settings(
-            photoDays: settings.photoDays,
-            reminder: mode,
-            home: home,
-          ),
+          Settings(photoDays: settings.photoDays, reminder: mode, home: home),
         );
         await _scheduleByTime();
       });

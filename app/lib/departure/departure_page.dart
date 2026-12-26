@@ -17,7 +17,11 @@ import 'gestures/pocket_gesture.dart';
 import 'gestures/window_gesture.dart';
 
 class DeparturePage extends StatefulWidget {
-  const DeparturePage({super.key, required this.state, required this.departure});
+  const DeparturePage({
+    super.key,
+    required this.state,
+    required this.departure,
+  });
 
   final AppState state;
   final Departure departure;
@@ -116,7 +120,7 @@ class _DeparturePageState extends State<DeparturePage> {
     final still = MediaQuery.disableAnimationsOf(context);
     return Wall(
       light: _index < 0
-          ? const Rect.fromLTWH(.12, .1, .74, .4)
+          ? const Rect.fromLTWH(.16, .5, .72, .36)
           : const Rect.fromLTWH(.42, .02, .5, .2),
       cat: _index < 0,
       child: MediaQuery.withClampedTextScaling(
@@ -219,8 +223,8 @@ class _DeparturePageState extends State<DeparturePage> {
                       flex: 3,
                       child: HoldButton(
                         label: many && missing >= 0
-                            ? 'Segurar: ${step.parts[missing].name}'
-                            : 'Segurar 1 segundo',
+                            ? 'Segure: ${step.parts[missing].name}'
+                            : 'Ou segure aqui',
                         semanticLabel: missing < 0
                             ? '${step.item.name}, conferido'
                             : 'Confirmar ${step.parts[missing].name}',

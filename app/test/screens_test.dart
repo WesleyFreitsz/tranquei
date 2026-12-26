@@ -51,7 +51,9 @@ Future<AppState> _open(
     ..textScaleFactorTestValue = textScale;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearAllTestValues);
-  final state = (await tester.runAsync(() => fakeState(store, photos: photos)))!;
+  final state = (await tester.runAsync(
+    () => fakeState(store, photos: photos),
+  ))!;
   await tester.pumpWidget(TranqueiApp(boot: () async => state));
   await tester.pumpAndSettle();
   return state;
@@ -66,7 +68,7 @@ Future<void> _shoot(String name) async {
 }
 
 Future<void> _hold(WidgetTester tester) async {
-  final label = find.textContaining('Segurar');
+  final label = find.textContaining('egure');
   final press = await tester.startGesture(tester.getCenter(label));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 1050));
@@ -100,7 +102,11 @@ void main() {
 
     testWidgets('os quatro gestos levam até o fim, tema $tone', (tester) async {
       final store = FakeStore([
-        const Checklist(id: 1, name: 'Trabalho', items: [window, cats, pocket, door]),
+        const Checklist(
+          id: 1,
+          name: 'Trabalho',
+          items: [window, cats, pocket, door],
+        ),
         market,
         _travel,
       ]);
@@ -125,6 +131,7 @@ void main() {
         const Offset(0, 260),
         const Duration(milliseconds: 400),
       );
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
       expect(store.departure!.steps[0].outcome, Outcome.done);
       await _shoot('${tone}_3_janela_fechada');
@@ -135,6 +142,7 @@ void main() {
 
       final sofa = tester.getRect(find.byType(CatsGesture));
       await tester.tapAt(sofa.center - Offset(sofa.width / 4, 0));
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 700));
       expect(store.departure!.steps[1].outcome, Outcome.pending);
       await _shoot('${tone}_4_gatos');
@@ -143,10 +151,11 @@ void main() {
 
       final tray = tester.getRect(find.byType(PocketGesture));
       await tester.timedDragFrom(
-        tray.topLeft + Offset(tray.width * .2, tray.height * .2),
+        tray.topLeft + Offset(tray.width * .2, tray.height * .25),
         Offset(tray.width * .3, tray.height * .5),
         const Duration(milliseconds: 300),
       );
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 700));
       expect(store.departure!.steps[2].confirmed.single.name, 'Chave');
       await _shoot('${tone}_5_bolso');
@@ -155,10 +164,7 @@ void main() {
 
       await _shoot('${tone}_6_chave');
       final lock = tester.getRect(find.byType(KeyGesture));
-      final center = Offset(
-        lock.left + lock.width * .84 - 104,
-        lock.center.dy,
-      );
+      final center = Offset(lock.left + lock.width * .84 - 104, lock.center.dy);
       final turn = await tester.startGesture(center + const Offset(0, 60));
       for (var step = 1; step <= 18; step++) {
         await turn.moveTo(
@@ -167,6 +173,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 16));
       }
       await turn.up();
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
       await _shoot('${tone}_7_chave_trancada');
       await _settle(tester);
@@ -192,9 +199,8 @@ void main() {
           );
         final image = await recorder.endRecording().toImage(120, 120);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-        await File(
-          '${folder.path}/$photo',
-        ).writeAsBytes(bytes!.buffer.asUint8List());
+        await File('${folder.path}/$photo')
+            .writeAsBytes(bytes!.buffer.asUint8List());
         return folder;
       }))!;
       await _open(
@@ -225,6 +231,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(store.saved.home, isNull);
       await _shoot('${tone}_ajustes');
+      await tester.scrollUntilVisible(
+        find.text('Projeto de portfólio, sem fins comerciais.'),
+        200,
+      );
+      await tester.pumpAndSettle();
+      await _shoot('${tone}_ajustes_fim');
       await tester.tap(find.text('Pronto'));
       await tester.pumpAndSettle();
 
@@ -234,6 +246,11 @@ void main() {
       await tester.tap(find.text('Trabalho'));
       await tester.pumpAndSettle();
       await _shoot('${tone}_lista');
+      await tester.scrollUntilVisible(find.text('Apagar lista'), 200);
+      await tester.pumpAndSettle();
+      await _shoot('${tone}_lista_fim');
+      await tester.scrollUntilVisible(find.text('Gatos'), -200);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Gatos'));
       await tester.pumpAndSettle();
       await _shoot('${tone}_item');

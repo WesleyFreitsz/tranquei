@@ -100,9 +100,7 @@ ThemeData buildTheme(Palette palette, Brightness brightness) {
         seedColor: palette.enamel,
         brightness: brightness,
       ).copyWith(
-        primary: brightness == Brightness.light
-            ? palette.enamel
-            : palette.sun,
+        primary: brightness == Brightness.light ? palette.enamel : palette.sun,
         onPrimary: brightness == Brightness.light
             ? Colors.white
             : palette.wallBottom,

@@ -90,10 +90,8 @@ class HomePage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
             child: _DoubtPlaque(
-              onPressed: () => _open(
-                context,
-                DoubtPage(state: state, now: DateTime.now()),
-              ),
+              onPressed: () =>
+                  _open(context, DoubtPage(state: state, now: DateTime.now())),
             ),
           ),
         ],
@@ -120,7 +118,9 @@ class _DoubtPlaque extends StatelessWidget {
       screws: true,
       pressed: pressed,
       padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 26),
-      child: Text(
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.15,
+        child: Text(
         'Tô na dúvida',
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.displaySmall!.copyWith(
@@ -129,6 +129,7 @@ class _DoubtPlaque extends StatelessWidget {
             Shadow(color: Color(0x80000000), offset: Offset(0, 1.5)),
           ],
         ),
+      ),
       ),
     ),
   );
@@ -141,8 +142,6 @@ class _KeyRack extends StatelessWidget {
     required this.onPick,
   });
 
-  static const _perBoard = 3;
-
   final List<Checklist> checklists;
   final Checklist? today;
   final ValueChanged<Checklist> onPick;
@@ -150,6 +149,7 @@ class _KeyRack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = Palette.of(context);
+    final perBoard = MediaQuery.textScalerOf(context).scale(10) > 12.5 ? 2 : 3;
     if (checklists.isEmpty) {
       return Column(
         children: [
@@ -169,7 +169,7 @@ class _KeyRack extends StatelessWidget {
     }
     return Column(
       children: [
-        for (var from = 0; from < checklists.length; from += _perBoard)
+        for (var from = 0; from < checklists.length; from += perBoard)
           Stack(
             children: [
               Positioned(
@@ -180,20 +180,25 @@ class _KeyRack extends StatelessWidget {
                 child: CustomPaint(
                   painter: _BoardPainter(
                     palette,
-                    math.min(_perBoard, checklists.length - from),
+                    math.min(perBoard, checklists.length - from),
                     from,
                   ),
                 ),
               ),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final checklist
-                      in checklists.skip(from).take(_perBoard))
+                  for (final checklist in checklists.skip(from).take(perBoard))
                     Expanded(
-                      child: _HangingKey(
-                        checklist: checklist,
-                        today: checklist == today,
-                        onPressed: () => onPick(checklist),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 160),
+                          child: _HangingKey(
+                            checklist: checklist,
+                            today: checklist == today,
+                            onPressed: () => onPick(checklist),
+                          ),
+                        ),
                       ),
                     ),
                 ],

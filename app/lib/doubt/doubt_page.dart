@@ -25,8 +25,7 @@ class DoubtPage extends StatelessWidget {
     final answer = last == null
         ? const DoubtAnswer(
             headline: 'Ainda não há nenhuma saída gravada.',
-            note:
-                'Antes de sair, escolha uma lista e confira na porta. A resposta aparece aqui.',
+            note: 'Antes de sair, escolha uma lista e confira na porta. A resposta aparece aqui.',
             lines: [],
           )
         : answerDoubt(
@@ -71,7 +70,7 @@ class DoubtPage extends StatelessWidget {
                         Semantics(
                           header: true,
                           child: Text(
-                            answer.headline,
+                            answer.headline.replaceAll('às ', 'às\u00A0'),
                             style: text.headlineMedium,
                           ),
                         ),
@@ -307,7 +306,18 @@ class _HousePainter extends CustomPainter {
       right - 9 * unit,
       ground,
     );
-    paintBeam(canvas, door.inflate(1.4 * unit), palette, seed: 61, lift: 2);
+    paintBeam(
+      canvas,
+      Rect.fromLTRB(
+        door.left - 1.4 * unit,
+        door.top - 1.4 * unit,
+        door.right + 1.4 * unit,
+        ground,
+      ),
+      palette,
+      seed: 61,
+      lift: 2,
+    );
     paintBeam(canvas, door, palette, seed: 62, lift: 0);
     bevel(
       canvas,

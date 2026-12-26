@@ -119,10 +119,8 @@ class _SettingsPageState extends State<SettingsPage> {
                   ] else
                     Text(switch (settings.reminder) {
                       ReminderMode.off => 'Nenhum aviso.',
-                      ReminderMode.time =>
-                        'O horário é escolhido em cada lista. O aviso pode atrasar alguns minutos.',
-                      ReminderMode.place =>
-                        'Avisa a uns 120 metros de casa. Mudou de casa? Escolha de novo quando estiver nela.',
+                      ReminderMode.time => 'O horário é escolhido em cada lista. O aviso pode atrasar alguns minutos.',
+                      ReminderMode.place => 'Avisa a uns 120 metros de casa. Mudou de casa? Escolha de novo quando estiver nela.',
                     }, style: text.bodyMedium),
                   const SizedBox(height: 34),
                   Semantics(
@@ -145,6 +143,7 @@ class _SettingsPageState extends State<SettingsPage> {
                             ),
                             child: ChoicePlate(
                               label: days == 1 ? '1 dia' : '$days dias',
+                              compact: true,
                               selected: settings.photoDays == days,
                               onPressed: () => widget.state.keepPhotosFor(days),
                             ),

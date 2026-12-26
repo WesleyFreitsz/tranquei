@@ -125,9 +125,8 @@ class PlateButton extends StatelessWidget {
           child: Text(
             label,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelLarge!.copyWith(
-              color: enamel ? Colors.white : palette.ink,
-            ),
+            style: Theme.of(context).textTheme.labelLarge!
+                .copyWith(color: enamel ? Colors.white : palette.ink),
           ),
         ),
       ),
@@ -143,6 +142,9 @@ class PlateSurface extends StatelessWidget {
     this.pressed = false,
     this.progress = 0,
     this.screws = false,
+    this.lamp,
+    this.lampBelow = false,
+    this.alignment = Alignment.center,
     this.padding = const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
   });
 
@@ -151,6 +153,9 @@ class PlateSurface extends StatelessWidget {
   final bool pressed;
   final bool screws;
   final double progress;
+  final bool? lamp;
+  final bool lampBelow;
+  final Alignment alignment;
   final EdgeInsets padding;
 
   @override
@@ -165,12 +170,19 @@ class PlateSurface extends StatelessWidget {
         pressed: pressed,
         screws: screws,
         progress: progress,
+        lamp: lamp,
+        lampBelow: lampBelow,
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 52, minWidth: 52),
         child: Padding(
           padding: padding,
-          child: Center(widthFactor: 1, heightFactor: 1, child: child),
+          child: Align(
+            alignment: alignment,
+            widthFactor: 1,
+            heightFactor: 1,
+            child: child,
+          ),
         ),
       ),
     ),
@@ -184,6 +196,8 @@ class _PlatePainter extends CustomPainter {
     required this.pressed,
     required this.screws,
     required this.progress,
+    required this.lamp,
+    required this.lampBelow,
   });
 
   final Palette palette;
@@ -191,6 +205,8 @@ class _PlatePainter extends CustomPainter {
   final bool pressed;
   final bool screws;
   final double progress;
+  final bool? lamp;
+  final bool lampBelow;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -249,6 +265,16 @@ class _PlatePainter extends CustomPainter {
       paintScrew(canvas, Offset(20, size.height / 2), 5, .7);
       paintScrew(canvas, Offset(size.width - 20, size.height / 2), 5, 2.1);
     }
+    if (lamp case final lit?) {
+      paintLamp(
+        canvas,
+        lampBelow
+            ? Offset(size.width / 2, size.height - 10)
+            : Offset(22, size.height / 2),
+        palette,
+        lit: lit,
+      );
+    }
   }
 
   @override
@@ -256,6 +282,7 @@ class _PlatePainter extends CustomPainter {
       old.pressed != pressed ||
       old.progress != progress ||
       old.enamel != enamel ||
+      old.lamp != lamp ||
       old.palette != palette;
 }
 
@@ -329,7 +356,9 @@ class _HoldButtonState extends State<HoldButton>
           onPointerCancel: (_) => _progress.reverse(),
           child: FocusRing(
             visible: _focused,
-            child: AnimatedBuilder(
+            child: Opacity(
+              opacity: enabled ? 1 : .5,
+              child: AnimatedBuilder(
               animation: _progress,
               builder: (context, child) => PlateSurface(
                 pressed: _progress.value > 0,
@@ -341,6 +370,7 @@ class _HoldButtonState extends State<HoldButton>
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
+            ),
             ),
           ),
         ),
@@ -424,24 +454,17 @@ class _SwitchPainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: on ? [sunk, palette.plate, raised] : [raised, palette.plate, sunk],
+          colors: on
+              ? [sunk, palette.plate, raised]
+              : [raised, palette.plate, sunk],
         ).createShader(rocker.outerRect),
     );
     bevel(canvas, rocker, width: 1, sunken: true, strength: .5);
-    final lamp = Offset(size.width / 2, on ? 19 : size.height - 19);
-    if (on) {
-      canvas.drawCircle(
-        lamp,
-        7,
-        Paint()
-          ..color = palette.sun.withValues(alpha: .7)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
-      );
-    }
-    canvas.drawCircle(
-      lamp,
-      3.5,
-      Paint()..color = on ? const Color(0xFFD97A00) : palette.inkSoft,
+    paintLamp(
+      canvas,
+      Offset(size.width / 2, on ? 19 : size.height - 19),
+      palette,
+      lit: on,
     );
   }
 
@@ -479,18 +502,14 @@ class ChoicePlate extends StatelessWidget {
       onPressed();
     },
     builder: (context, pressed) => PlateSurface(
-      enamel: selected,
-      pressed: pressed,
+      pressed: pressed || selected,
+      lamp: selected,
+      lampBelow: compact,
+      alignment: compact ? Alignment.center : Alignment.centerLeft,
       padding: compact
-          ? EdgeInsets.zero
-          : const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.labelLarge!.copyWith(
-          color: selected ? Colors.white : Palette.of(context).ink,
-        ),
-      ),
+          ? const EdgeInsets.only(bottom: 12, top: 4)
+          : const EdgeInsets.fromLTRB(42, 14, 16, 14),
+      child: Text(label, style: Theme.of(context).textTheme.labelLarge),
     ),
   );
 }
