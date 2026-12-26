@@ -28,7 +28,7 @@ dev_dependencies:
   sqflite_common_ffi: ^2.4.8
 
 flutter:
-  uses-material-design: false
+  uses-material-design: true
   assets:
     - assets/fonts/Sansita-OFL.txt
     - assets/fonts/AtkinsonHyperlegible-OFL.txt

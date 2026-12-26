@@ -15,7 +15,7 @@ const _livingRoomWindow = ChecklistItem(
 );
 
 const _cats = ChecklistItem(
-  name: 'Gatos dentro de casa',
+  name: 'Gatos',
   gesture: Gesture.cats,
   room: 'Casa toda',
   critical: true,

@@ -1,0 +1,75 @@
+name: app
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/app.yml']
+  pull_request:
+    paths: ['app/**', '.github/workflows/app.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version-file: app/pubspec.yaml
+          cache: true
+      - run: flutter pub get
+      - run: |
+          mkdir -p /tmp/dev
+          dart format . > /tmp/dev/format.log || true
+          git diff --relative -- '*.dart' > /tmp/dev/format.patch
+          cp pubspec.lock /tmp/dev/
+      - run: flutter analyze
+        if: '!cancelled()'
+      - run: flutter test --update-goldens
+        if: '!cancelled()'
+      - uses: actions/upload-artifact@v7
+        if: '!cancelled()'
+        with:
+          name: dev
+          path: |
+            /tmp/dev
+            app/test/telas
+          retention-days: 3
+
+  apk:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version-file: app/pubspec.yaml
+          cache: true
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('app/pubspec.lock', 'app/android/**/*.kts', 'app/android/**/*.properties') }}
+          restore-keys: gradle-
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tranquei-apk-debug
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 90

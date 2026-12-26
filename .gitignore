@@ -4,3 +4,5 @@
 *.iml
 *.log
 .env
+app/test/telas/
+app/test/failures/
