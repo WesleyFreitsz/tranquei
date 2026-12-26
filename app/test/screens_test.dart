@@ -203,14 +203,13 @@ void main() {
         brightness: brightness,
         photos: folder,
       );
-      await tester.tap(find.text('Tô na dúvida'));
-      await tester.pumpAndSettle();
       await tester.runAsync(
         () => precacheImage(
           FileImage(File('${folder.path}/$photo')),
-          tester.element(find.text('Era isso, pode fechar')),
+          tester.element(find.text('Tô na dúvida')),
         ),
       );
+      await tester.tap(find.text('Tô na dúvida'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Você girou a chave'), findsOneWidget);
       expect(find.byType(Image), findsOneWidget);

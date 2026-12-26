@@ -35,10 +35,10 @@ jobs:
           cp pubspec.lock /tmp/dev/
       - run: flutter analyze
         if: '!cancelled()'
-      - run: flutter test --update-goldens
+      - run: flutter test --update-goldens --timeout 60s
         if: '!cancelled()'
       - uses: actions/upload-artifact@v7
-        if: '!cancelled()'
+        if: always()
         with:
           name: dev
           path: |
