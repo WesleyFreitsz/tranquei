@@ -52,7 +52,7 @@ class Palette extends ThemeExtension<Palette> {
     sunStrength: .34,
     ink: Color(0xFFEFF4F9),
     inkSoft: Color(0xFFBAC8D7),
-    enamel: Color(0xFF2B6496),
+    enamel: Color(0xFF265A88),
     enamelDeep: Color(0xFF17406A),
     plate: Color(0xFF34495F),
     plateEdge: Color(0xFF0E1826),

@@ -40,8 +40,9 @@ class ReminderProblem implements Exception {
 
 class ReminderService {
   final _notifications = FlutterLocalNotificationsPlugin();
+  late final Future<void> _ready = _start();
 
-  Future<void> start() async {
+  Future<void> _start() async {
     await _notifications.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('ic_notification'),
@@ -55,6 +56,7 @@ class ReminderService {
   }
 
   Future<void> askToNotify() async {
+    await _ready;
     final allowed = Platform.isAndroid
         ? await _notifications
               .resolvePlatformSpecificImplementation<
@@ -125,6 +127,7 @@ class ReminderService {
   }
 
   Future<void> schedule(List<TimedReminder> reminders) async {
+    await _ready;
     await _notifications.cancelAllPendingNotifications();
     for (final (index, reminder) in reminders.indexed) {
       await _notifications.zonedSchedule(
@@ -139,12 +142,15 @@ class ReminderService {
     }
   }
 
-  Future<void> warnAboutExit(List<String> missing) => _notifications.show(
-    id: _exitNotification,
-    title: 'Você saiu sem conferir',
-    body: 'Faltou: ${joinNames(missing)}.',
-    notificationDetails: _details,
-  );
+  Future<void> warnAboutExit(List<String> missing) async {
+    await _ready;
+    await _notifications.show(
+      id: _exitNotification,
+      title: 'Você saiu sem conferir',
+      body: 'Faltou: ${joinNames(missing)}.',
+      notificationDetails: _details,
+    );
+  }
 }
 
 @pragma('vm:entry-point')
@@ -161,7 +167,5 @@ Future<void> onHomeExit(GeofenceCallbackParams params) async {
   );
   await store.saveLastExit(exitAt);
   if (missing.isEmpty) return;
-  final reminders = ReminderService();
-  await reminders.start();
-  await reminders.warnAboutExit(missing);
+  await ReminderService().warnAboutExit(missing);
 }

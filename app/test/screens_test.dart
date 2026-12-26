@@ -234,6 +234,7 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Projeto de portfólio, sem fins comerciais.'),
         200,
+        scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
       await _shoot('${tone}_ajustes_fim');
@@ -246,10 +247,18 @@ void main() {
       await tester.tap(find.text('Trabalho'));
       await tester.pumpAndSettle();
       await _shoot('${tone}_lista');
-      await tester.scrollUntilVisible(find.text('Apagar lista'), 200);
+      await tester.scrollUntilVisible(
+        find.text('Apagar lista'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.pumpAndSettle();
       await _shoot('${tone}_lista_fim');
-      await tester.scrollUntilVisible(find.text('Gatos'), -200);
+      await tester.scrollUntilVisible(
+        find.text('Gatos'),
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Gatos'));
       await tester.pumpAndSettle();

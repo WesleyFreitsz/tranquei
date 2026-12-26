@@ -158,17 +158,29 @@ class _ViewPainter extends CustomPainter {
       Path()
         ..moveTo(view.left, base)
         ..lineTo(at(0, .36).dx, at(0, .36).dy)
-        ..quadraticBezierTo(at(.2, .46).dx, at(.2, .46).dy, at(.45, .37).dx,
-            at(.45, .37).dy)
-        ..quadraticBezierTo(at(.75, .5).dx, at(.75, .5).dy, at(1, .4).dx,
-            at(1, .4).dy)
+        ..quadraticBezierTo(
+          at(.2, .46).dx,
+          at(.2, .46).dy,
+          at(.45, .37).dx,
+          at(.45, .37).dy,
+        )
+        ..quadraticBezierTo(
+          at(.75, .5).dx,
+          at(.75, .5).dy,
+          at(1, .4).dx,
+          at(1, .4).dy,
+        )
         ..lineTo(view.right, base)
         ..close(),
       Paint()..color = Color.lerp(far, palette.shadow, .18)!,
     );
     _paintHouse(canvas, view, -.14, .44, .33, const [.62]);
     _paintHouse(canvas, view, .6, .52, .39, const [.14, .5]);
-    for (final (x, y, r) in [(.5, .22, .1), (.58, .27, .085), (.44, .17, .08)]) {
+    for (final (x, y, r) in [
+      (.5, .22, .1),
+      (.58, .27, .085),
+      (.44, .17, .08),
+    ]) {
       final leaf = Rect.fromCircle(center: at(x, y), radius: view.width * r);
       canvas.drawCircle(
         leaf.center,
@@ -285,7 +297,7 @@ void paintDusk(Canvas canvas, Rect view, Palette palette) {
   );
   final sun = Offset(
     view.left + view.width * .24,
-    view.top + view.height * .62,
+    view.top + view.height * .555,
   );
   canvas
     ..drawCircle(

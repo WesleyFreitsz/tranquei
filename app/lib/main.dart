@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
@@ -22,23 +23,23 @@ Future<void> main() async {
 }
 
 Future<AppState> _boot() async {
-  final reminders = ReminderService();
-  await reminders.start();
   final state = AppState(
     await Store.open(),
     await PhotoStore.open(),
-    reminders,
+    ReminderService(),
   );
   await state.load();
-  if (Platform.isAndroid) {
-    await Workmanager().initialize(sweepPhotosInBackground);
-    await Workmanager().registerPeriodicTask(
-      _photoSweep,
-      _photoSweep,
-      frequency: const Duration(hours: 12),
-    );
-  }
+  if (Platform.isAndroid) unawaited(_sweepPhotosTwiceADay());
   return state;
+}
+
+Future<void> _sweepPhotosTwiceADay() async {
+  await Workmanager().initialize(sweepPhotosInBackground);
+  await Workmanager().registerPeriodicTask(
+    _photoSweep,
+    _photoSweep,
+    frequency: const Duration(hours: 12),
+  );
 }
 
 @pragma('vm:entry-point')

@@ -20,7 +20,12 @@ class DoubtPage extends StatelessWidget {
   final DateTime now;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: state,
+    builder: (context, _) => _buildAnswer(context),
+  );
+
+  Widget _buildAnswer(BuildContext context) {
     final last = state.lastDeparture;
     final answer = last == null
         ? const DoubtAnswer(

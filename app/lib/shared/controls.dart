@@ -359,18 +359,18 @@ class _HoldButtonState extends State<HoldButton>
             child: Opacity(
               opacity: enabled ? 1 : .5,
               child: AnimatedBuilder(
-              animation: _progress,
-              builder: (context, child) => PlateSurface(
-                pressed: _progress.value > 0,
-                progress: _progress.value,
-                child: child!,
+                animation: _progress,
+                builder: (context, child) => PlateSurface(
+                  pressed: _progress.value > 0,
+                  progress: _progress.value,
+                  child: child!,
+                ),
+                child: Text(
+                  widget.label,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
               ),
-              child: Text(
-                widget.label,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-            ),
             ),
           ),
         ),

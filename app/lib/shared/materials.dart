@@ -40,9 +40,8 @@ void bevel(
   double strength = .6,
   bool sunken = false,
 }) {
-  final lit = const Color(
-    0xFFFFFFFF,
-  ).withValues(alpha: sunken ? strength * .35 : strength);
+  final lit = const Color(0xFFFFFFFF)
+      .withValues(alpha: sunken ? strength * .35 : strength);
   final dark = const Color(0xFF000000).withValues(alpha: strength * .7);
   canvas.drawRRect(
     shape.deflate(width / 2),

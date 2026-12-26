@@ -60,9 +60,6 @@ class FakeReminders implements ReminderService {
   bool allowed = true;
 
   @override
-  Future<void> start() async {}
-
-  @override
   Future<void> askToNotify() async {
     if (!allowed) throw const ReminderProblem('Sem permissão.');
   }

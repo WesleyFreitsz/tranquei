@@ -68,6 +68,9 @@ jobs:
           key: gradle-${{ hashFiles('app/pubspec.lock', 'app/android/**/*.kts', 'app/android/**/*.properties') }}
           restore-keys: gradle-
       - run: flutter build apk --debug
+      - run: |
+          (cd android && ./gradlew -q :app:processReleaseMainManifest)
+          for f in $(find build/app/intermediates/merged_manifest* -name AndroidManifest.xml); do echo "== $f"; grep -oE 'uses-permission[^>]*android:name="[^"]+"|allowBackup="[a-z]+"' "$f"; done
       - uses: actions/upload-artifact@v7
         with:
           name: tranquei-apk-debug

@@ -121,15 +121,15 @@ class _DoubtPlaque extends StatelessWidget {
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.15,
         child: Text(
-        'Tô na dúvida',
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.displaySmall!.copyWith(
-          color: Colors.white,
-          shadows: const [
-            Shadow(color: Color(0x80000000), offset: Offset(0, 1.5)),
-          ],
+          'Tô na dúvida',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.displaySmall!.copyWith(
+            color: Colors.white,
+            shadows: const [
+              Shadow(color: Color(0x80000000), offset: Offset(0, 1.5)),
+            ],
+          ),
         ),
-      ),
       ),
     ),
   );
