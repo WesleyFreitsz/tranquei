@@ -27,24 +27,15 @@ jobs:
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
-      - run: flutter pub get
-      - run: |
-          mkdir -p /tmp/dev
-          dart format . > /tmp/dev/format.log || true
-          git diff --relative -- '*.dart' > /tmp/dev/format.patch
-          cp pubspec.lock /tmp/dev/
+      - run: flutter pub get --enforce-lockfile
+      - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
-        if: '!cancelled()'
       - run: flutter test --update-goldens --timeout 60s
-        if: '!cancelled()'
       - uses: actions/upload-artifact@v7
-        if: always()
         with:
-          name: dev
-          path: |
-            /tmp/dev
-            app/test/telas
-          retention-days: 3
+          name: telas
+          path: app/test/telas
+          retention-days: 14
 
   apk:
     needs: check
@@ -68,11 +59,10 @@ jobs:
           key: gradle-${{ hashFiles('app/pubspec.lock', 'app/android/**/*.kts', 'app/android/**/*.properties') }}
           restore-keys: gradle-
       - run: flutter build apk --debug
-      - run: |
-          (cd android && ./gradlew -q :app:processReleaseMainManifest)
-          for f in $(find build/app/intermediates/merged_manifest* -name AndroidManifest.xml); do echo "== $f"; grep -oE 'uses-permission[^>]*android:name="[^"]+"|allowBackup="[a-z]+"' "$f"; done
       - uses: actions/upload-artifact@v7
         with:
           name: tranquei-apk-debug
           path: app/build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 90
+      - name: Libera disco para gravar o cache do Gradle
+        run: rm -rf build

@@ -9,6 +9,8 @@ A dúvida nasce porque trancar a porta é automático e a memória não grava. O
 
 O que você pulou aparece como pulado. O app não afirma nada que você não confirmou.
 
+![Quadro de chaves, janela, fechadura, gatos e a resposta da dúvida](docs/telas.webp)
+
 ## A decisão que vale contar
 
 Um registro velho que parece novo é pior do que não ter registro. Por isso a resposta não é uma consulta ao banco: é uma função pura (`app/lib/doubt/doubt_answer.dart`) que recebe a última saída, a hora de agora e a última vez que o celular percebeu você se afastando. Conferiu de manhã, voltou, saiu de novo à tarde sem conferir? A resposta é "Você saiu às 13h02 sem conferir", e não "Você conferiu tudo".
@@ -40,7 +42,7 @@ flutter run
 
 Testes: `flutter test`. Não há variável de ambiente.
 
-O GitHub Actions confere formatação, análise e testes e gera o APK de depuração, que fica como artefato `tranquei-apk-debug` em cada execução do fluxo `app`.
+O GitHub Actions confere formatação, análise e testes e gera o APK de depuração. Em cada execução do fluxo `app` ficam dois artefatos: `tranquei-apk-debug` e `telas`, com uma imagem de cada tela nos dois temas.
 
 ## Limites conhecidos
 
