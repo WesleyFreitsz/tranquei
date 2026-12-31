@@ -1,0 +1,259 @@
+<svg viewBox="-250 -190 500 380">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#fff1dc" />
+      <stop offset="0.6" stop-color="#e4e4e4" />
+      <stop offset="1" stop-color="#b9c3cf" />
+    </linearGradient>
+    <linearGradient id="roof-light" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.45" />
+      <stop offset="0.5" stop-color="#ffd9a0" stop-opacity="0" />
+      <stop offset="1" stop-color="#2a1020" stop-opacity="0.5" />
+    </linearGradient>
+    <linearGradient id="room" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#ffd48a" />
+      <stop offset="1" stop-color="#d08d4c" />
+    </linearGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d8a4c" />
+      <stop offset="1" stop-color="#3f5a35" />
+    </linearGradient>
+    <pattern id="pavement" width="80" height="46" patternUnits="userSpaceOnUse" y="152">
+      <rect width="80" height="46" fill="#cfc8bc" />
+      <path d="M0 14Q20 -4 40 14T80 14V30Q60 12 40 30T0 30Z" fill="#454c59" />
+      <path
+        d="M0 8H80M0 16H80M0 24H80M0 32H80M0 40H80M8 0V46M16 0V46M24 0V46M32 0V46M40 0V46M48 0V46M56 0V46M64 0V46M72 0V46"
+        stroke="#8f8a82"
+        stroke-width="0.7"
+        opacity="0.7"
+      />
+    </pattern>
+    <pattern id="leaves" width="26" height="22" patternUnits="userSpaceOnUse">
+      <rect width="26" height="22" fill="#3d5a34" />
+      <path
+        d="M2 8Q8 0 13 6Q7 13 2 8ZM15 15Q20 7 25 12Q21 20 15 15ZM4 19Q8 13 13 17Q9 23 4 19ZM16 3Q21 -2 25 3Q20 8 16 3Z"
+        fill="#6a8f49"
+      />
+    </pattern>
+    <mask id="unlit" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000">
+      <rect x="-3000" y="-3000" width="6000" height="6000" fill="#ffffff" />
+      @for (lamp of lamps(); track $index) {
+        <circle
+          class="fades"
+          [attr.cx]="lamp.x"
+          [attr.cy]="lamp.y + 34"
+          [attr.r]="lamp.spill"
+          fill="url(#hole)"
+          [style.opacity]="lamp.on ? 1 : 0"
+        />
+      }
+    </mask>
+    <radialGradient id="hole">
+      <stop offset="0" stop-color="#000000" />
+      <stop offset="0.45" stop-color="#000000" stop-opacity="0.85" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="-3000" y="-1200" width="6000" height="1010" fill="#4b6d9c" />
+  <rect x="-3000" y="-191" width="6000" height="320" fill="url(#dusk)" />
+  <g class="camera" [style.transform]="camera()">
+    <path
+      d="M-3000 60L-700 20Q-460 -60 -300 10T40 -10T340 -40T640 20L3000 60V200H-3000Z"
+      fill="#8590a8"
+    />
+    <path d="M-3000 100L-600 60Q-380 0 -180 60T220 40T560 60L3000 100V200H-3000Z" fill="#66758c" />
+    <rect x="-3000" y="92" width="6000" height="62" fill="url(#lawn)" />
+    <rect x="-3000" y="152" width="6000" height="46" fill="url(#pavement)" />
+    <rect x="-3000" y="198" width="6000" height="7" fill="#b9b6b0" />
+    <rect x="-3000" y="205" width="6000" height="2000" fill="#474c55" />
+
+    <path d="M-262 116V20H-250V116ZM262 118V40H274V118Z" fill="#6a4a35" />
+    <path
+      d="M-256 -86C-206 -96 -186 -40 -204 -8C-196 34 -300 50 -308 12C-340 -20 -316 -84 -256 -86ZM268 -40C310 -50 334 0 318 24C322 60 232 66 226 36C200 10 218 -40 268 -40Z"
+      fill="url(#leaves)"
+    />
+
+    <path d="M196 112 380 118 340 128H196Z" fill="#13233a" opacity="0.28" />
+    <rect x="-190" y="-62" width="380" height="178" fill="url(#wall)" />
+    <rect x="-190" y="82" width="380" height="34" fill="url(#enamel)" />
+    <path d="M-190 -60H190V-46Q0 -34 -190 -46Z" fill="#13233a" opacity="0.24" />
+    <path d="M-226 -58 -128 -150H128L226 -58Z" fill="url(#tiles)" filter="url(#lift)" />
+    <path d="M-226 -58 -128 -150H128L226 -58Z" fill="url(#roof-light)" />
+    <path d="M-128 -150H128" stroke="#d9835a" stroke-width="8" stroke-linecap="round" />
+    <rect x="-228" y="-61" width="456" height="9" rx="2" fill="url(#enamel)" />
+
+    <g transform="translate(-85 14)">
+      <rect x="-66" y="-46" width="132" height="98" fill="url(#room)" />
+      <rect x="4" y="-36" width="38" height="25" fill="#7fa6c4" stroke="#6e4627" stroke-width="3" />
+      <path d="M6 -13Q16 -28 23 -18T40 -13Z" fill="#4d6b52" />
+      <path
+        d="M-56 52V-22M-66 -22H-46L-50 -38H-62Z"
+        fill="#ffe2ad"
+        stroke="#b98238"
+        stroke-width="2"
+      />
+      <rect x="-44" y="10" width="98" height="46" rx="9" fill="url(#enamel)" />
+      <path d="M5 14V52" stroke="#0f2c48" stroke-width="1.5" />
+      <path d="M-66 -46H-52Q-50 8 -58 52H-66ZM66 -46H54Q50 8 58 52H66Z" fill="#f4e8cf" />
+    </g>
+    @for (cat of cats(); track $index) {
+      <g class="moves" [style.transform]="cat.transform">
+        <svg app-cat width="96" height="126" [index]="$index" [calm]="cat.inside"></svg>
+      </g>
+    }
+    <g transform="translate(-85 14)">
+      <rect x="-66" y="-46" width="132" height="50" fill="url(#glass)" />
+      <path
+        d="M-66 -46H66V4H-66ZM-60 -40V-2H-3V-40ZM3 -40V-2H60V-40Z"
+        fill="url(#wood)"
+        fill-rule="evenodd"
+      />
+      <g class="moves" [style.transform]="sash()">
+        <rect x="-66" y="2" width="132" height="50" fill="url(#glass)" />
+        <path
+          d="M-66 1H66V52H-66ZM-60 7V45H-3V7ZM3 7V45H60V7Z"
+          fill="url(#wood)"
+          fill-rule="evenodd"
+        />
+        <rect x="-14" y="46" width="28" height="4" rx="2" fill="url(#brass)" />
+      </g>
+      <path d="M-75 -55H75V52H-75ZM-66 -46V52H66V-46Z" fill="url(#wood)" fill-rule="evenodd" />
+      <rect
+        x="-82"
+        y="52"
+        width="164"
+        height="9"
+        rx="2"
+        fill="url(#wood-across)"
+        filter="url(#lift-low)"
+      />
+      @for (x of [-103, 78]; track x) {
+        <g [attr.transform]="'translate(' + x + ' -50)'">
+          <rect width="25" height="104" rx="2" fill="url(#enamel)" filter="url(#lift-low)" />
+          <path
+            d="M4 8H21M4 16H21M4 24H21M4 32H21M4 40H21M4 48H21M4 56H21M4 64H21M4 72H21M4 80H21M4 88H21M4 96H21"
+            stroke="#0f2c48"
+            stroke-width="3"
+          />
+        </g>
+      }
+    </g>
+
+    <path d="M8 104H196V122H8Z" fill="#d6d0c5" />
+    <path d="M8 104H196V108H8Z" fill="#f1ede5" />
+    <path d="M22 122H92V132H22Z" fill="#c4bdb0" />
+    <path d="M36 134Q58 130 82 135T86 146Q56 152 32 146T36 134Z" fill="#cbc4b7" />
+    <rect x="22" y="-26" width="68" height="130" fill="url(#wood)" />
+    <rect x="28" y="-20" width="56" height="124" fill="#ffc069" />
+    <g transform="translate(29 -19)">
+      <g class="moves" [style.transform]="door()">
+        <rect width="53" height="123" fill="url(#wood)" />
+        <path
+          d="M6 8H24V66H6ZM30 8H47V44H30ZM6 76H24V114H6ZM30 88H47V114H30Z"
+          fill="#13233a"
+          fill-opacity="0.14"
+          stroke="#3a2110"
+          stroke-width="1.6"
+        />
+        <rect x="38" y="48" width="11" height="30" rx="2.5" fill="url(#brass)" />
+        <rect
+          x="30"
+          y="68"
+          width="15"
+          height="3.4"
+          rx="1.7"
+          fill="url(#brass)"
+          stroke="#8a5f1c"
+          stroke-width="0.4"
+        />
+        @if (state().shot === 'key') {
+          <g transform="translate(43.5 57)">
+            <g [style.transform]="keyTurn()">
+              <rect
+                x="-2.4"
+                y="-3"
+                width="4.8"
+                height="13"
+                rx="2.4"
+                fill="#ffe9ae"
+                stroke="#7a5314"
+                stroke-width="0.7"
+              />
+            </g>
+          </g>
+        }
+      </g>
+      @if (state().lock > 0.5) {
+        <rect x="51" y="54" width="7" height="5" fill="url(#brass)" />
+      }
+    </g>
+    <g transform="translate(106 -14)">
+      <rect width="28" height="18" rx="2" fill="url(#enamel)" stroke="#f2f5f7" stroke-width="1" />
+      <text x="14" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">
+        214
+      </text>
+    </g>
+
+    <path
+      d="M106 72H180V79H106ZM112 79H119V106H112ZM167 79H174V106H167Z"
+      fill="url(#wood-across)"
+      filter="url(#lift-low)"
+    />
+    @if (!state().pocket[0]) {
+      <path
+        transform="translate(118 60) rotate(20)"
+        d="M-2 -2H2V11H-2ZM2 6H6V9H2ZM-6 -7A6 6 0 1 1 6 -7A6 6 0 1 1 -6 -7ZM-2 -8A2 2 0 1 0 2 -8A2 2 0 1 0 -2 -8Z"
+        fill="url(#brass)"
+        fill-rule="evenodd"
+        stroke="#7a5314"
+        stroke-width="0.6"
+      />
+    }
+    @if (!state().pocket[1]) {
+      <rect x="131" y="57" width="21" height="15" rx="2.5" fill="#84492c" stroke="#5d2f1a" />
+    }
+    @if (!state().pocket[2]) {
+      <rect x="155" y="58" width="21" height="14" rx="1.5" fill="#e6efe6" />
+      <path d="M155 58H176V61.5H155ZM157.5 64H162.5V70H157.5Z" fill="#3f7a5c" />
+    }
+
+    <path
+      d="M-182 116Q-178 92 -160 98Q-146 84 -128 97Q-110 86 -96 98Q-78 86 -62 98Q-44 86 -28 99Q-8 94 -6 116Z"
+      fill="url(#leaves)"
+    />
+    <path
+      d="M-400 156V138Q-300 128 -200 136T10 138V156ZM104 156V138Q200 128 300 137T400 138V156Z"
+      fill="url(#leaves)"
+    />
+
+    <g mask="url(#unlit)">
+      <rect
+        class="fades"
+        x="-3000"
+        y="-3000"
+        width="6000"
+        height="6000"
+        fill="#0c1b3a"
+        [style.opacity]="night() ? 0.74 : 0"
+      />
+    </g>
+    @for (lamp of lamps(); track $index) {
+      @if ($index !== 1) {
+        <g [attr.transform]="'translate(' + lamp.x + ' ' + lamp.y + ')'">
+          <path d="M0 -6V-12" stroke="url(#brass)" stroke-width="3" />
+          <path d="M-11 2Q-9 -7 0 -7T11 2Z" fill="url(#enamel)" />
+          <circle cy="3" r="3.4" [attr.fill]="lamp.on ? '#fff3d4' : '#a9a496'" />
+        </g>
+      }
+      <circle
+        class="fades"
+        [attr.cx]="lamp.x"
+        [attr.cy]="lamp.y + 6"
+        [attr.r]="lamp.spill * 0.8"
+        fill="url(#lamplight)"
+        [style.opacity]="lamp.on ? (night() ? 0.8 : 0.45) : 0"
+      />
+    }
+  </g>
+</svg>

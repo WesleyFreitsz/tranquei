@@ -1,0 +1,110 @@
+<svg viewBox="0 0 336 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="gap" x1="0" x2="1">
+      <stop offset="0" stop-color="#a8712c" />
+      <stop offset="0.5" stop-color="#ffd993" />
+      <stop offset="1" stop-color="#b98238" />
+    </linearGradient>
+    <clipPath id="between"><path d="M264 0H400V330H264Z" /></clipPath>
+  </defs>
+  <rect x="258" y="-60" width="26" height="450" fill="url(#gap)" />
+  <rect x="279" y="-60" width="80" height="450" fill="url(#wood)" />
+  <path d="M279 -60V390" stroke="#3a2110" stroke-width="3" opacity="0.7" />
+  <g clip-path="url(#between)">
+    <rect
+      x="224"
+      y="152"
+      width="34"
+      height="26"
+      fill="url(#brass)"
+      stroke="#6d4a17"
+      [class.free]="!held()"
+      [style.transform]="'translateX(' + bolt() + 'px)'"
+    />
+  </g>
+  <rect x="-30" y="-60" width="294" height="450" fill="url(#wood)" />
+  <path d="M263 -60V390" stroke="#d5a270" stroke-width="2" opacity="0.6" />
+  @for (panel of [-40, 186]; track panel) {
+    <g [attr.transform]="'translate(16 ' + panel + ')'">
+      <rect width="84" height="190" rx="3" fill="#13233a" opacity="0.16" />
+      <path d="M0 190V0H84" fill="none" stroke="#2f1a0b" stroke-width="5" opacity="0.65" />
+      <path d="M84 0V190H0" fill="none" stroke="#c99462" stroke-width="3" opacity="0.6" />
+    </g>
+  }
+  <rect x="-30" y="-60" width="400" height="450" fill="url(#daylight)" />
+
+  <g transform="translate(182 165)">
+    <rect
+      x="-54"
+      y="-104"
+      width="108"
+      height="208"
+      rx="18"
+      fill="url(#brass)"
+      filter="url(#lift)"
+    />
+    <rect
+      x="-46"
+      y="-96"
+      width="92"
+      height="192"
+      rx="12"
+      fill="none"
+      stroke="#8a5f1c"
+      stroke-width="1.4"
+      opacity="0.7"
+    />
+    @for (screw of [-84, 84]; track screw) {
+      <g [attr.transform]="'translate(0 ' + screw + ') rotate(' + screw / 2 + ')'">
+        <circle r="7" fill="url(#brass)" stroke="#7a5314" />
+        <path d="M-5 0H5" stroke="#5a3a12" stroke-width="2" />
+      </g>
+    }
+    <circle r="41" fill="#5a3a12" opacity="0.6" />
+    <circle #rim r="38" fill="url(#brass)" />
+    <path
+      d="M-13 -58A60 60 0 0 1 50 -33M50 -33 47 -47M50 -33 36 -36"
+      fill="none"
+      stroke="#5a3a12"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.75"
+    />
+    <g [class.nudge]="!done() && !held()">
+      <g [class.free]="!held()" [style.transform]="'rotate(' + angle() + 'deg)'">
+        <rect x="-5.5" y="-28" width="11" height="56" rx="5" fill="#2c1b08" />
+        <path
+          d="M-23 -25A23 23 0 0 1 23 -25V53A23 23 0 0 1 -23 53ZM10 54A10 10 0 1 0 -10 54A10 10 0 1 0 10 54Z"
+          fill="url(#brass)"
+          stroke="#fff3cc"
+          stroke-width="1.4"
+          fill-rule="evenodd"
+          filter="url(#lift)"
+        />
+        <rect
+          x="-13"
+          y="-24"
+          width="26"
+          height="56"
+          rx="13"
+          fill="none"
+          stroke="#9a6a22"
+          stroke-width="1.5"
+          opacity="0.6"
+        />
+        <g transform="translate(0 54)">
+          <g [class.free]="!held()" [style.transform]="'rotate(' + -angle() + 'deg)'">
+            <circle cy="15" r="16" fill="none" stroke="url(#brass)" stroke-width="3.4" />
+            <rect x="-15" y="32" width="30" height="50" rx="6" fill="url(#enamel)" />
+            <path
+              transform="translate(-9 47) scale(0.18)"
+              d="M28 118C14 100 20 72 35 58C24 52 20 42 22 31Q19 18 21 7Q31 11 38 19Q50 15 62 19Q69 11 79 7Q81 18 78 31C80 42 76 52 65 58C80 72 86 100 72 118Z"
+              fill="#ffffff"
+            />
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

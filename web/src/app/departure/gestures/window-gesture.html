@@ -1,0 +1,80 @@
+<svg viewBox="0 0 336 330" aria-hidden="true">
+  <defs>
+    <clipPath id="opening"><rect x="46" y="22" width="244" height="262" /></clipPath>
+  </defs>
+  <rect x="28" y="4" width="280" height="292" rx="4" fill="url(#wood)" filter="url(#lift)" />
+  <g clip-path="url(#opening)">
+    <rect x="46" y="22" width="244" height="262" fill="url(#dusk)" />
+    <path d="M46 214Q92 168 138 204T228 196T290 190V284H46Z" fill="#76839a" />
+    <circle cx="106" cy="186" r="14" fill="#ffe3ae" />
+    <g>
+      <rect x="196" y="224" width="86" height="60" fill="#dfe5ea" />
+      <path d="M182 226 206 190H272L298 226Z" fill="url(#tiles)" />
+      <rect x="66" y="238" width="104" height="60" fill="#e9edf0" />
+      <path d="M48 240 80 202H156L188 240Z" fill="url(#tiles)" />
+      <path
+        d="M84 252H106V274H84ZM128 252H150V274H128ZM214 238H234V258H214ZM248 238H268V258H248Z"
+        fill="#ffcf74"
+        stroke="#5b3820"
+        stroke-width="2"
+      />
+      <path
+        d="M95 252V274M84 263H106M139 252V274M128 263H150M224 238V258M214 248H234M258 238V258M248 248H268"
+        stroke="#5b3820"
+        stroke-width="1.6"
+      />
+      <circle cx="184" cy="246" r="17" fill="#4d7340" />
+      <circle cx="174" cy="256" r="13" fill="#3f6038" />
+    </g>
+  </g>
+  <path d="M46 284V22H290" fill="none" stroke="#2f1a0b" stroke-width="5" opacity="0.5" />
+
+  <g>
+    <rect x="46" y="22" width="244" height="136" fill="url(#glass)" />
+    <path
+      fill="url(#wood)"
+      fill-rule="evenodd"
+      d="M46 22H290V158H46ZM60 38V146H162V38ZM174 38V146H276V38Z"
+    />
+  </g>
+  <g clip-path="url(#opening)">
+    <g [class.nudge]="!done() && !held()">
+      <g [class.free]="!held()" [style.transform]="'translateY(' + (drop() - 118) + 'px)'">
+        <rect x="46" y="148" width="244" height="136" fill="url(#glass)" />
+        <path
+          fill="url(#wood)"
+          fill-rule="evenodd"
+          filter="url(#lift-low)"
+          d="M46 148H290V284H46ZM60 162V264H162V162ZM174 162V264H276V162Z"
+        />
+        <path
+          d="M60 264V162H162M174 264V162H276"
+          fill="none"
+          stroke="#2f1a0b"
+          stroke-width="2.5"
+          opacity="0.5"
+        />
+        <rect
+          x="132"
+          y="268"
+          width="72"
+          height="11"
+          rx="5"
+          fill="url(#brass)"
+          filter="url(#lift-low)"
+        />
+      </g>
+    </g>
+  </g>
+  <rect
+    x="12"
+    y="284"
+    width="312"
+    height="24"
+    rx="3"
+    fill="url(#wood-across)"
+    filter="url(#lift)"
+  />
+  <path d="M13 286H323" stroke="#d5a270" stroke-width="2" opacity="0.7" />
+  <rect x="28" y="4" width="280" height="292" rx="4" fill="url(#daylight)" pointer-events="none" />
+</svg>

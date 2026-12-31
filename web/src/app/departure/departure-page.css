@@ -1,0 +1,49 @@
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px 20px 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink-soft);
+}
+
+header .plate {
+  min-height: 44px;
+  padding: 8px 16px;
+}
+
+h2 {
+  font-size: 2.125rem;
+}
+
+.instruction {
+  min-height: 3.1em;
+  margin-top: 6px;
+  font-size: 1.0625rem;
+}
+
+app-window-gesture,
+app-cats-gesture,
+app-pocket-gesture,
+app-key-gesture {
+  flex: 1;
+  min-height: 232px;
+  margin: 0 -14px;
+}
+
+.bleed {
+  margin: 0 -20px;
+}
+
+footer {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 12px;
+  margin-top: 16px;
+}

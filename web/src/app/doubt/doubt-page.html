@@ -1,0 +1,31 @@
+<app-house-drawing class="picture" [state]="outing.house()" />
+<div class="answer">
+  @if (outing.answer(); as answer) {
+    <h2 tabindex="-1">{{ answer.headline }}</h2>
+    @if (answer.note) {
+      <p class="note">{{ answer.note }}</p>
+    }
+    <ul>
+      @for (line of answer.lines; track line.item.name) {
+        <li>
+          <svg viewBox="0 0 26 26" aria-hidden="true" [class.lit]="line.outcome === 'done'">
+            <rect x="2" y="2" width="22" height="22" rx="3" />
+            @if (line.outcome === 'done') {
+              <path d="M13 2V24M2 13H24" />
+            }
+          </svg>
+          <div>
+            <strong>{{ line.item.name }}</strong>
+            <p>{{ line.detail }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <h2 tabindex="-1">Ainda não há nenhuma saída gravada.</h2>
+    <p class="note">Antes de sair, pegue a chave e confira na porta. A resposta aparece aqui.</p>
+  }
+</div>
+<button type="button" class="plate enamel" (click)="outing.closeAnswer()">
+  {{ outing.answer() ? 'Era isso, pode fechar' : 'Voltar' }}
+</button>

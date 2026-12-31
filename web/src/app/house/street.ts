@@ -81,9 +81,13 @@ function dome(): Mesh<SphereGeometry, MeshBasicMaterial> {
 function ground(scene: Scene): void {
   const lawn = grass();
   lawn.repeat.set(40, 26);
-  add(scene, new PlaneGeometry(140, 80), paint('#ffffff', { map: lawn, roughness: 1 }), [
-    8, 0, -35.6,
-  ], [-Math.PI / 2, 0, 0]);
+  add(
+    scene,
+    new PlaneGeometry(140, 80),
+    paint('#ffffff', { map: lawn, roughness: 1 }),
+    [8, 0, -35.6],
+    [-Math.PI / 2, 0, 0],
+  );
   const stones = mosaicPavement();
   stones.repeat.set(54, 1);
   const pavement = paint('#ffffff', { map: stones, roughness: 0.85 });
@@ -91,20 +95,26 @@ function ground(scene: Scene): void {
   add(scene, new BoxGeometry(110, 0.2, 0.18), paint('#b9b6b0'), [8, -0.05, 6.5]);
   const tar = asphalt();
   tar.repeat.set(40, 12);
-  add(scene, new PlaneGeometry(140, 40), paint('#ffffff', { map: tar, roughness: 0.95 }), [
-    8, -0.12, 26.5,
-  ], [-Math.PI / 2, 0, 0]);
+  add(
+    scene,
+    new PlaneGeometry(140, 40),
+    paint('#ffffff', { map: tar, roughness: 0.95 }),
+    [8, -0.12, 26.5],
+    [-Math.PI / 2, 0, 0],
+  );
 
   const slab = paint('#c9c3b8', { roughness: 0.9 });
   add(scene, new BoxGeometry(3.1, 0.3, 1.25), slab, [1.68, 0.15, 0.62]);
   add(scene, new BoxGeometry(1.5, 0.15, 0.36), slab, [1, 0.075, 1.42]);
   for (let step = 0; step < 4; step++) {
     const stone = new CylinderGeometry(0.42, 0.44, 0.06, 9);
-    add(scene, stone, slab, [1 + (step % 2 ? 0.08 : -0.06), 0.02, 2.05 + step * 0.66], [
-      0,
-      step * 0.8,
-      0,
-    ]).scale.x = 1.35;
+    add(
+      scene,
+      stone,
+      slab,
+      [1 + (step % 2 ? 0.08 : -0.06), 0.02, 2.05 + step * 0.66],
+      [0, step * 0.8, 0],
+    ).scale.x = 1.35;
   }
 }
 
@@ -145,7 +155,10 @@ function foliage(
       const angle = blade * 2.4 + index;
       const reach = Math.sqrt(1 - height * height);
       const out = new Vector3(Math.cos(angle) * reach, height, Math.sin(angle) * reach);
-      const place = out.clone().multiplyScalar(size * (0.92 + next() * 0.22)).add(spot);
+      const place = out
+        .clone()
+        .multiplyScalar(size * (0.92 + next() * 0.22))
+        .add(spot);
       const lean = new Vector3(next() - 0.5, next() - 0.2, next() - 0.5).multiplyScalar(0.9);
       const turn = new Quaternion()
         .setFromUnitVectors(front, out.add(lean).normalize())
@@ -216,7 +229,9 @@ function neighbour(scene: Scene, x: number, tone: string, lit: boolean): void {
   const roof = buildRoof(6.8, 5, 1.4, false);
   roof.position.y = 2.95;
   house.add(roof);
-  const glass = lit ? new MeshBasicMaterial({ color: '#f7b85c' }) : paint('#3b4f66', { roughness: 0.2 });
+  const glass = lit
+    ? new MeshBasicMaterial({ color: '#f7b85c' })
+    : paint('#3b4f66', { roughness: 0.2 });
   const frame = paint('#f0ede6');
   for (const left of [-1.7, 1.7]) {
     add(house, new BoxGeometry(1.36, 1.2, 0.06), frame, [left, 1.6, 2]);

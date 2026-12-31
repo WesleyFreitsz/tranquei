@@ -36,7 +36,8 @@ export function startDeparture(checklist: Checklist, startedAt: Date): Departure
   };
 }
 
-export const confirmedParts = (step: DepartureStep) => step.parts.filter((part) => part.confirmedAt);
+export const confirmedParts = (step: DepartureStep) =>
+  step.parts.filter((part) => part.confirmedAt);
 export const missingParts = (step: DepartureStep) => step.parts.filter((part) => !part.confirmedAt);
 
 export function outcomeOf(step: DepartureStep): Outcome {

@@ -1,0 +1,38 @@
+<app-materials />
+<app-house [state]="outing.house()" />
+<main>
+  <header>
+    <h1>Tranquei a porta{{ sure() ? '.' : '?' }}</h1>
+    <p>{{ caption() }}</p>
+  </header>
+  <section
+    #phone
+    class="phone"
+    aria-label="Celular com o Tranquei aberto"
+    [class.night]="outing.leftAt()"
+  >
+    <div class="screen">
+      @switch (outing.screen()) {
+        @case ('home') {
+          <app-home-page />
+        }
+        @case ('check') {
+          <app-departure-page />
+        }
+        @case ('finished') {
+          <app-finished-page />
+        }
+        @case ('doubt') {
+          <app-doubt-page />
+        }
+      }
+    </div>
+  </section>
+  <footer>
+    <a class="plate enamel" [href]="links.code">Ver o código</a>
+    @if (links.apk) {
+      <a class="plate" [href]="links.apk">Baixar o APK</a>
+    }
+    <p>Projeto de portfólio, sem fins comerciais.</p>
+  </footer>
+</main>

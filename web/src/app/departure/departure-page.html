@@ -1,0 +1,48 @@
+@if (view(); as view) {
+  <header>
+    <p>{{ view.place }}</p>
+    <button type="button" class="plate" (click)="outing.stop()">Parar</button>
+  </header>
+  <h2 tabindex="-1">{{ view.item.name }}</h2>
+  <p class="instruction" aria-live="polite">{{ instruction() }}</p>
+  @switch (view.item.gesture) {
+    @case ('window') {
+      <app-window-gesture
+        [done]="view.done"
+        (moved)="outing.pull.set($event)"
+        (finished)="confirm(0)"
+      />
+    }
+    @case ('cats') {
+      <app-cats-gesture [cats]="view.parts" (seen)="confirm($event)" />
+    }
+    @case ('pocket') {
+      <app-pocket-gesture [things]="view.parts" (kept)="confirm($event)" />
+    }
+    @case ('key') {
+      <app-key-gesture
+        class="bleed"
+        [done]="view.done"
+        (moved)="outing.pull.set($event)"
+        (finished)="confirm(0)"
+      />
+    }
+  }
+  <footer>
+    <button
+      type="button"
+      class="plate"
+      [attr.aria-label]="(sureToSkip() ? 'Pular mesmo ' : 'Pular ') + view.item.name"
+      [attr.aria-disabled]="view.done"
+      (click)="skip()"
+    >
+      {{ sureToSkip() ? 'Pular mesmo' : 'Pular' }}
+    </button>
+    <app-hold-button
+      [label]="view.holdLabel"
+      [hint]="view.holdHint"
+      [disabled]="view.done"
+      (held)="confirm(view.missing)"
+    />
+  </footer>
+}

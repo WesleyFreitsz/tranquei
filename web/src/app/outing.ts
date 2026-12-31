@@ -4,7 +4,6 @@ import {
   confirmPart,
   type Departure,
   nextPending,
-  outcomeOf,
   skipStep,
   startDeparture,
 } from './departure/departure';
@@ -89,10 +88,5 @@ export class Outing {
       this.leftAt.set(null);
     }
     this.screen.set('home');
-  }
-
-  isDone(index: number): boolean {
-    const step = this.departure()?.steps[index];
-    return !!step && outcomeOf(step) === 'done';
   }
 }

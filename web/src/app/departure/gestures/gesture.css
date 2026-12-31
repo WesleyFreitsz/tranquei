@@ -1,0 +1,39 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+:host(:active) {
+  cursor: grabbing;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.free {
+  transition: transform 520ms cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+.nudge {
+  animation: nudge 3.2s var(--ease) 1.4s infinite;
+}
+
+@keyframes nudge {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  18%,
+  30% {
+    transform: var(--nudge, rotate(16deg));
+  }
+}

@@ -1,0 +1,47 @@
+<svg class="sunlight" viewBox="0 0 340 300" aria-hidden="true">
+  <path
+    d="M52 12 158 36V132L52 104ZM170 39 286 65V165L170 135ZM52 118 158 146V246L52 214ZM170 149 286 179V285L170 249Z"
+  />
+  <path
+    class="silhouette"
+    transform="translate(168 122) scale(1.2)"
+    d="M28 118C14 100 20 72 35 58C24 52 20 42 22 31Q19 18 21 7Q31 11 38 19Q50 15 62 19Q69 11 79 7Q81 18 78 31C80 42 76 52 65 58C80 72 86 100 72 118Z"
+  />
+</svg>
+<h2 tabindex="-1">Tranquei</h2>
+@if (leftAt()) {
+  <p class="away">
+    Você saiu às <strong>{{ leftAt() }}</strong>
+  </p>
+} @else {
+  <div class="rack">
+    <svg class="board" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="300" height="52" rx="4" fill="url(#wood-across)" />
+      <path d="M1 51V1H299" fill="none" stroke="#d5a270" stroke-width="2" opacity="0.7" />
+      <path d="M299 1V51H1" fill="none" stroke="#2f1a0b" stroke-width="2.5" opacity="0.6" />
+    </svg>
+    <button type="button" (click)="outing.start()">
+      <svg viewBox="0 0 80 130" aria-hidden="true" filter="url(#lift)">
+        <circle cx="40" cy="12" r="8" fill="url(#brass)" stroke="#7a5314" />
+        <path
+          d="M18 34A15 15 0 0 1 30 12A15 15 0 0 1 50 12A15 15 0 0 1 62 34A15 15 0 0 1 48 52H32A15 15 0 0 1 18 34ZM48 20A8 8 0 1 0 32 20A8 8 0 1 0 48 20Z"
+          fill="url(#brass)"
+          fill-rule="evenodd"
+          stroke="#8a5f1c"
+        />
+        <path
+          d="M33 54H47V60H46V122H34V60H33ZM46 96H60V104H54V108H60V116H46Z"
+          fill="url(#brass)"
+          stroke="#8a5f1c"
+        />
+        <path d="M44 22C66 62 60 100 42 130" fill="none" stroke="#7b4a26" stroke-width="2.4" />
+      </svg>
+      <span class="plate enamel tag">
+        <strong>{{ list }}</strong> conferir e sair
+      </span>
+    </button>
+  </div>
+}
+<button type="button" class="plate enamel doubt" [class.calling]="leftAt()" (click)="outing.ask()">
+  <i></i>Tô na dúvida<i></i>
+</button>

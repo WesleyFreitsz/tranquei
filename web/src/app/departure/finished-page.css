@@ -1,0 +1,40 @@
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 40px 20px 20px;
+}
+
+h2 {
+  font-size: 2.75rem;
+}
+
+p {
+  margin-top: 10px;
+  font-size: 1.125rem;
+}
+
+ul {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+strong {
+  font: 700 1.3125rem/1.1 var(--display);
+}
+
+.leave {
+  min-height: 72px;
+  margin-top: auto;
+  font: 700 1.625rem/1 var(--display);
+}

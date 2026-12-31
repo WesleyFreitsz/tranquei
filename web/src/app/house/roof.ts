@@ -123,7 +123,11 @@ export function buildRoof(width: number, depth: number, rise: number, detailed: 
       points.push(...vertex.toArray());
       places.push(u, v);
     };
-    const height = a.clone().add(b).multiplyScalar(0.5).distanceTo(c.clone().add(d).multiplyScalar(0.5));
+    const height = a
+      .clone()
+      .add(b)
+      .multiplyScalar(0.5)
+      .distanceTo(c.clone().add(d).multiplyScalar(0.5));
     corner(a, 0, 0);
     corner(b, span, 0);
     corner(c, span - inset, height);

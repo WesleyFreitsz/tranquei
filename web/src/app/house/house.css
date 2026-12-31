@@ -1,0 +1,37 @@
+:host {
+  display: block;
+  overflow: hidden;
+  background: #27456f;
+}
+
+app-house-drawing {
+  position: absolute;
+  inset: var(--free-top, 0) var(--free-right, 0) var(--free-bottom, 0) var(--free-left, 0);
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+
+:host::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(18 38 70 / 0.8), rgb(18 38 70 / 0.42) 128px, transparent 300px),
+    linear-gradient(transparent calc(100% - 170px), rgb(12 22 40 / 0.72));
+}
+
+:host(.ready) canvas {
+  opacity: 1;
+}
+
+:host(.ready) app-house-drawing {
+  visibility: hidden;
+  transition: visibility 0s 900ms;
+}

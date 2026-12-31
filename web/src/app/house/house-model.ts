@@ -130,14 +130,18 @@ function livingRoom(house: Group): void {
   picture.position.set(-1.6, 2.16, -2.46);
   add(picture, new BoxGeometry(0.86, 0.56, 0.05), timber(5));
   add(picture, new PlaneGeometry(0.74, 0.44), paint('#7fa6c4'), [0, 0, 0.03]);
-  add(picture, new SphereGeometry(0.09, 16, 12), paint('#ffd07a'), [0.17, 0.06, 0.03]).scale.z = 0.1;
+  add(picture, new SphereGeometry(0.09, 16, 12), paint('#ffd07a'), [0.17, 0.06, 0.03]).scale.z =
+    0.1;
   const hill = new Shape();
   hill.moveTo(-0.37, -0.22);
   hill.quadraticCurveTo(-0.12, 0.2, 0.08, -0.06);
   hill.quadraticCurveTo(0.24, 0.08, 0.37, -0.22);
-  add(picture, new ExtrudeGeometry(hill, { depth: 0.005, bevelEnabled: false }), paint('#4d6b52'), [
-    0, 0, 0.032,
-  ]);
+  add(
+    picture,
+    new ExtrudeGeometry(hill, { depth: 0.005, bevelEnabled: false }),
+    paint('#4d6b52'),
+    [0, 0, 0.032],
+  );
   house.add(picture);
 
   const curtain = paint('#f1e3c6', { roughness: 1 });
@@ -185,7 +189,11 @@ function slidingWindow(house: Group): (closed: number) => void {
     add(group, new PlaneGeometry(width - 0.12, tall - 0.12), glass).castShadow = false;
     for (const side of [-1, 1]) {
       add(group, new BoxGeometry(0.085, tall, 0.06), frame, [side * (width / 2 - 0.08), 0, 0]);
-      add(group, new BoxGeometry(width - 0.08, 0.085, 0.06), frame, [0, side * (tall / 2 - 0.04), 0]);
+      add(group, new BoxGeometry(width - 0.08, 0.085, 0.06), frame, [
+        0,
+        side * (tall / 2 - 0.04),
+        0,
+      ]);
     }
     add(group, new BoxGeometry(0.05, tall, 0.05), frame);
     if (handle) {
@@ -267,12 +275,30 @@ function entrance(house: Group) {
   const lock = new Group();
   lock.position.set(wide - 0.17, 1.03, 0.05);
   add(lock, new RoundedBoxGeometry(0.2, 0.5, 0.04, 4, 0.018), brass());
-  add(lock, new CylinderGeometry(0.062, 0.066, 0.05, 28), brass(), [0, 0.06, 0.03], [Math.PI / 2, 0, 0]);
-  add(lock, new CylinderGeometry(0.028, 0.028, 0.09, 16), brass(), [0, -0.15, 0.05], [Math.PI / 2, 0, 0]);
+  add(
+    lock,
+    new CylinderGeometry(0.062, 0.066, 0.05, 28),
+    brass(),
+    [0, 0.06, 0.03],
+    [Math.PI / 2, 0, 0],
+  );
+  add(
+    lock,
+    new CylinderGeometry(0.028, 0.028, 0.09, 16),
+    brass(),
+    [0, -0.15, 0.05],
+    [Math.PI / 2, 0, 0],
+  );
   add(lock, new RoundedBoxGeometry(0.3, 0.045, 0.045, 3, 0.02), brass(), [-0.12, -0.15, 0.1]);
   const key = new Group();
   key.position.set(0, 0.06, 0.06);
-  add(key, new CylinderGeometry(0.017, 0.017, 0.12, 14), brass(), [0, 0, 0.05], [Math.PI / 2, 0, 0]);
+  add(
+    key,
+    new CylinderGeometry(0.017, 0.017, 0.12, 14),
+    brass(),
+    [0, 0, 0.05],
+    [Math.PI / 2, 0, 0],
+  );
   const bow = keyBow();
   bow.position.z = 0.1;
   const tag = keyTag();
@@ -314,11 +340,13 @@ function pocketThings(house: Group): Group[] {
   const leather = paint('#6d3a22', { roughness: 0.6 });
   add(wallet, new RoundedBoxGeometry(0.32, 0.24, 0.045, 4, 0.02), leather, [0, 0, 0.02]);
   add(wallet, new RoundedBoxGeometry(0.31, 0.23, 0.035, 4, 0.016), paint('#84492c'), [0, 0, 0.05]);
-  add(wallet, new CylinderGeometry(0.02, 0.02, 0.012, 14), brass(), [0.11, 0, 0.07], [
-    Math.PI / 2,
-    0,
-    0,
-  ]);
+  add(
+    wallet,
+    new CylinderGeometry(0.02, 0.02, 0.012, 14),
+    brass(),
+    [0.11, 0, 0.07],
+    [Math.PI / 2, 0, 0],
+  );
 
   const card = new Group();
   const print = paint('#ffffff', { map: identityCard(), roughness: 0.4 });

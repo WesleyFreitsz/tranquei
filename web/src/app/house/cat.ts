@@ -71,7 +71,11 @@ export function buildCat({ base, dark, chest, eyes: iris, striped }: Coat): Cat 
     eye.emissive.set(iris);
     eye.emissiveIntensity = 0.35;
     add(eyes, new SphereGeometry(0.034, 16, 12), eye, [side * 0.064, 0.02, 0.122]).scale.z = 0.5;
-    const pupil = add(eyes, new SphereGeometry(0.017, 12, 10), paint('#10131a', { roughness: 0.2 }));
+    const pupil = add(
+      eyes,
+      new SphereGeometry(0.017, 12, 10),
+      paint('#10131a', { roughness: 0.2 }),
+    );
     pupil.position.set(side * 0.064, 0.02, 0.134);
     pupil.scale.set(0.6, 1.45, 0.5);
   }
