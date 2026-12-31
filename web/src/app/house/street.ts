@@ -305,7 +305,7 @@ export function buildStreet(): Street {
   neighbour(scene, -12.6, '#cfd8cf', true);
   neighbour(scene, 13.6, '#d8c7b2', true);
   neighbour(scene, 23.4, '#b9c7d6', false);
-  const shines = [-8, 6, 20].flatMap((x) => streetLamp(scene, x));
+  const shines = [-8, 6.7, 20].flatMap((x) => streetLamp(scene, x));
 
   const air = new HemisphereLight(DAY.above, '#8a7358', 1.9);
   const sun = new DirectionalLight(DAY.sun, 3.4);
