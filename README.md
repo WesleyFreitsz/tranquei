@@ -28,11 +28,11 @@ Estado com `ChangeNotifier`: são poucas telas lendo o mesmo objeto, e ele já v
 ## Pastas
 
 - `app/`: o aplicativo em Flutter.
-- `web/`: a prévia em Angular para ver no navegador.
+- `web/`: a prévia em Angular 22 e Three.js, para experimentar no navegador. Uma casinha em 3D ao lado de um celular: cada gesto no celular mexe na casa, e na resposta da dúvida só acende o que foi conferido.
 
 ## Rodar
 
-Precisa do Flutter 3.50.4.
+O app precisa do Flutter 3.50.4.
 
 ```sh
 cd app
@@ -43,6 +43,18 @@ flutter run
 Testes: `flutter test`. Não há variável de ambiente.
 
 O GitHub Actions confere formatação, análise e testes e gera o APK de depuração. Em cada execução do fluxo `app` ficam dois artefatos: `tranquei-apk-debug` e `telas`, com uma imagem de cada tela nos dois temas.
+
+### Prévia no navegador
+
+Precisa do Node 22.
+
+```sh
+cd web
+npm ci
+npm start
+```
+
+Abre em http://localhost:4204. A regra da conferência e da resposta é a mesma do app, portada para TypeScript com os mesmos casos de teste (`npm test`). A prévia tem uma lista só e nada fica gravado: fotos, lembrete de saída e ajustes existem apenas no app. Sem WebGL a casa aparece desenhada em SVG, com os mesmos estados.
 
 ## Limites conhecidos
 
@@ -64,7 +76,8 @@ O GitHub Actions confere formatação, análise e testes e gera o APK de depura�
 | `image_picker` | foto pela câmera do sistema | Apache-2.0 e BSD-3 |
 | `workmanager` | apagar fotos vencidas | MIT |
 | `path`, `path_provider` | pasta privada das fotos | BSD-3 |
+| `@angular/*`, `three` | prévia no navegador | MIT |
 
-Fontes Sansita e Atkinson Hyperlegible, com as licenças em `app/assets/fonts`. O app lista as licenças de tudo em Ajustes. Entre as dependências indiretas, só três saem do grupo BSD, MIT e Apache: `dbus`, `geoclue` e `gsettings`, MPL-2.0, usadas pelos pacotes apenas no Linux.
+Fontes Sansita e Atkinson Hyperlegible, com as licenças em `app/assets/fonts`; na prévia elas vêm do `@fontsource`. O app lista as licenças de tudo em Ajustes. Entre as dependências indiretas, só três saem do grupo BSD, MIT e Apache: `dbus`, `geoclue` e `gsettings`, MPL-2.0, usadas pelos pacotes apenas no Linux.
 
 Projeto de portfólio, sem fins comerciais.
