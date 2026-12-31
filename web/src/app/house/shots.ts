@@ -21,7 +21,7 @@ export const VIEWS: Record<Shot, View> = {
   pocket: { x: 2.3, y: 1.3, z: 0.3, yaw: 0.3, pitch: 0.32, width: 2.2, height: 2.1, fov: 27 },
   key: { x: 1.32, y: 1.4, z: 0, yaw: -0.3, pitch: 0.08, width: 1.35, height: 1.35, fov: 27 },
   street: { x: 0.6, y: 2, z: 0, yaw: 0.98, pitch: 0.045, width: 16, height: 8, fov: 38 },
-  answer: { x: 0.1, y: 1.95, z: -0.6, yaw: 0.2, pitch: 0.08, width: 7.6, height: 5, fov: 24 },
+  answer: { x: 0.1, y: 1.95, z: -0.6, yaw: 0.2, pitch: 0.08, width: 8.6, height: 5.4, fov: 24 },
 };
 
 export function blend(from: View, to: View, share: number): View {

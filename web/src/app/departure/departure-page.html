@@ -3,8 +3,10 @@
     <p>{{ view.place }}</p>
     <button type="button" class="plate" (click)="outing.stop()">Parar</button>
   </header>
-  <h2 tabindex="-1">{{ view.item.name }}</h2>
-  <p class="instruction" aria-live="polite">{{ instruction() }}</p>
+  <div aria-live="polite">
+    <h2 tabindex="-1">{{ view.item.name }}</h2>
+    <p class="instruction">{{ instruction() }}</p>
+  </div>
   @switch (view.item.gesture) {
     @case ('window') {
       <app-window-gesture

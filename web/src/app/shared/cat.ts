@@ -50,7 +50,7 @@ const COATS: readonly Coat[] = [
     />
     @if (coat().striped) {
       <svg:path
-        d="M20 76 31 79M18 87 30 90M18 98 30 101M80 76 69 79M82 87 70 90M82 98 70 101M43 18V25M50 17V25M57 18V25"
+        d="M27 76 35 78.5M24 87 33 89.5M23 98 32 100.5M73 76 65 78.5M76 87 67 89.5M77 98 68 100.5M43 20V26M50 19V26M57 20V26"
         [attr.stroke]="coat().dark"
         stroke-width="3.4"
         stroke-linecap="round"

@@ -36,7 +36,7 @@ export class HouseDrawing {
     this.state().cats.map((inside, index) => ({
       inside,
       transform: inside
-        ? `translate(${-124 + index * 40}px, 2px) scale(0.36)`
+        ? `translate(${-122 + index * 42}px, 15px) scale(0.34)`
         : `translate(${-138 + index * 58}px, 5px) scale(0.46)`,
     })),
   );

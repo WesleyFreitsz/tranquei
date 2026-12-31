@@ -33,7 +33,7 @@ app-cats-gesture,
 app-pocket-gesture,
 app-key-gesture {
   flex: 1;
-  min-height: 232px;
+  min-height: 200px;
   margin: 0 -14px;
 }
 

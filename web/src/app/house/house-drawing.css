@@ -17,3 +17,11 @@ svg {
 .fades {
   transition: opacity 700ms var(--ease);
 }
+
+.camera {
+  isolation: isolate;
+}
+
+.dark {
+  mix-blend-mode: multiply;
+}

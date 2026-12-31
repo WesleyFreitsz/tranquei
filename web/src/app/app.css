@@ -1,6 +1,7 @@
 :host {
   --edge: 16px;
-  --scene-height: clamp(184px, 28dvh, 280px);
+  --intro: 118px;
+  --scene-height: clamp(160px, 24dvh, 260px);
   position: relative;
   display: block;
   min-height: 100dvh;
@@ -8,8 +9,8 @@
 }
 
 app-house {
-  --free-top: 128px;
-  --free-bottom: calc(100% - 128px - var(--scene-height));
+  --free-top: var(--intro);
+  --free-bottom: calc(100% - var(--intro) - var(--scene-height));
   position: absolute;
   inset: 0;
 }
@@ -17,14 +18,14 @@ app-house {
 main {
   position: relative;
   display: grid;
-  grid-template-rows: 128px var(--scene-height) auto auto;
+  grid-template-rows: var(--intro) var(--scene-height) auto auto;
   justify-items: center;
   padding: 0 var(--edge) 20px;
 }
 
 header {
   justify-self: stretch;
-  padding-top: 14px;
+  padding-top: 12px;
 }
 
 h1 {
@@ -40,6 +41,7 @@ header p {
 }
 
 .phone {
+  --focus: var(--ink);
   grid-row: 3;
   width: 100%;
   max-width: 400px;
@@ -56,7 +58,7 @@ header p {
 
 .screen {
   display: flex;
-  min-height: 476px;
+  min-height: 440px;
   overflow: hidden;
   border-radius: 26px;
   background: linear-gradient(160deg, var(--wall-top), var(--wall-bottom));

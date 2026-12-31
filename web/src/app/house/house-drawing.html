@@ -20,7 +20,7 @@
     </linearGradient>
     <pattern id="pavement" width="80" height="46" patternUnits="userSpaceOnUse" y="152">
       <rect width="80" height="46" fill="#cfc8bc" />
-      <path d="M0 14Q20 -4 40 14T80 14V30Q60 12 40 30T0 30Z" fill="#454c59" />
+      <path d="M0 14Q20 -4 40 14T80 14V30Q60 48 40 30T0 30Z" fill="#454c59" />
       <path
         d="M0 8H80M0 16H80M0 24H80M0 32H80M0 40H80M8 0V46M16 0V46M24 0V46M32 0V46M40 0V46M48 0V46M56 0V46M64 0V46M72 0V46"
         stroke="#8f8a82"
@@ -35,29 +35,16 @@
         fill="#6a8f49"
       />
     </pattern>
-    <mask id="unlit" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000">
-      <rect x="-3000" y="-3000" width="6000" height="6000" fill="#ffffff" />
-      @for (lamp of lamps(); track $index) {
-        <circle
-          class="fades"
-          [attr.cx]="lamp.x"
-          [attr.cy]="lamp.y + 34"
-          [attr.r]="lamp.spill"
-          fill="url(#hole)"
-          [style.opacity]="lamp.on ? 1 : 0"
-        />
-      }
-    </mask>
-    <radialGradient id="hole">
-      <stop offset="0" stop-color="#000000" />
-      <stop offset="0.45" stop-color="#000000" stop-opacity="0.85" />
-      <stop offset="1" stop-color="#000000" stop-opacity="0" />
+    <radialGradient id="reach">
+      <stop offset="0" stop-color="#fff6e2" />
+      <stop offset="0.45" stop-color="#fff6e2" stop-opacity="0.85" />
+      <stop offset="1" stop-color="#fff6e2" stop-opacity="0" />
     </radialGradient>
   </defs>
 
-  <rect x="-3000" y="-1200" width="6000" height="1010" fill="#4b6d9c" />
-  <rect x="-3000" y="-191" width="6000" height="320" fill="url(#dusk)" />
   <g class="camera" [style.transform]="camera()">
+    <rect x="-3000" y="-3000" width="6000" height="2811" fill="#4b6d9c" />
+    <rect x="-3000" y="-190" width="6000" height="320" fill="url(#dusk)" />
     <path
       d="M-3000 60L-700 20Q-460 -60 -300 10T40 -10T340 -40T640 20L3000 60V200H-3000Z"
       fill="#8590a8"
@@ -88,7 +75,7 @@
       <rect x="4" y="-36" width="38" height="25" fill="#7fa6c4" stroke="#6e4627" stroke-width="3" />
       <path d="M6 -13Q16 -28 23 -18T40 -13Z" fill="#4d6b52" />
       <path
-        d="M-56 52V-22M-66 -22H-46L-50 -38H-62Z"
+        d="M-46 52V-20M-57 -20H-35L-39 -36H-53Z"
         fill="#ffe2ad"
         stroke="#b98238"
         stroke-width="2"
@@ -227,16 +214,18 @@
       fill="url(#leaves)"
     />
 
-    <g mask="url(#unlit)">
-      <rect
-        class="fades"
-        x="-3000"
-        y="-3000"
-        width="6000"
-        height="6000"
-        fill="#0c1b3a"
-        [style.opacity]="night() ? 0.74 : 0"
-      />
+    <g class="fades dark" [style.opacity]="night() ? 1 : 0">
+      <rect x="-3000" y="-3000" width="6000" height="6000" fill="#5b6ba2" />
+      @for (lamp of lamps(); track $index) {
+        <circle
+          class="fades"
+          [attr.cx]="lamp.x"
+          [attr.cy]="lamp.y + 34"
+          [attr.r]="lamp.spill"
+          fill="url(#reach)"
+          [style.opacity]="lamp.on ? 1 : 0"
+        />
+      }
     </g>
     @for (lamp of lamps(); track $index) {
       @if ($index !== 1) {

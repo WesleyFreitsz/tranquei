@@ -9,7 +9,7 @@ import {
 } from 'three';
 import type { Gesture } from '../checklist/checklist';
 import { buildHouse, SILL, SOFA, THINGS } from './house-model';
-import type { HouseState } from './house-state';
+import type { HouseState, Shot } from './house-state';
 import { disposeOf } from './parts';
 import { blend, frameCamera, type Framing, type View, VIEWS } from './shots';
 import { buildStreet } from './street';
@@ -23,8 +23,11 @@ const LAMPS: readonly Gesture[] = ['window', 'cats', 'pocket', 'key'];
 const EMPTY_HOUSE_GLOW = 0.5;
 const DOOR_AJAR = 0.55;
 const MOVE_SECONDS = 1.15;
+const RETURN_SECONDS = 2.2;
 const WALK_SECONDS = 4;
+const SECONDS: Partial<Record<Shot, number>> = { street: WALK_SECONDS, answer: RETURN_SECONDS };
 const JUMP_SECONDS = 0.8;
+const FIRST_LAMP = 1.3;
 const LAMP_GAP = 0.42;
 const SLOW_FRAME_MS = 24;
 const MIN_PIXEL_RATIO = 0.75;
@@ -80,9 +83,9 @@ export function createHouseScene(
   let measured = 0;
 
   const pixelRatio = () => Math.min(devicePixelRatio, 1.75) * sharpness;
+  const walking = () => walk.to === VIEWS.street;
   const viewNow = (): View => {
-    const ease = walk.seconds === WALK_SECONDS ? stroll : settle;
-    return blend(walk.from, walk.to, ease(walk.share));
+    return blend(walk.from, walk.to, walking() ? stroll(walk.share) : settle(walk.share));
   };
 
   function show(next: HouseState): void {
@@ -92,7 +95,7 @@ export function createHouseScene(
         from: viewNow(),
         to: VIEWS[next.shot],
         share: 0,
-        seconds: next.shot === 'street' ? WALK_SECONDS : MOVE_SECONDS,
+        seconds: SECONDS[next.shot] ?? MOVE_SECONDS,
       });
     }
     const outside = next.shot === 'street' || next.shot === 'answer';
@@ -100,7 +103,8 @@ export function createHouseScene(
       const lamp = lamps[index];
       const idle = gesture === 'cats' && !outside ? EMPTY_HOUSE_GLOW : 0;
       lamp.target = next.lit[gesture] ? 1 : idle;
-      lamp.wait = next.shot === 'answer' && state?.shot !== 'answer' ? 0.5 + index * LAMP_GAP : 0;
+      lamp.wait =
+        next.shot === 'answer' && state?.shot !== 'answer' ? FIRST_LAMP + index * LAMP_GAP : 0;
     });
     state = next;
     sash.target = next.window;
@@ -210,7 +214,7 @@ export function createHouseScene(
       bulb.emissiveIntensity = level * 1.5;
       halo.opacity = level * (0.55 + 0.4 * night.value);
     });
-    const strides = walk.seconds === WALK_SECONDS ? Math.sin(walk.share * Math.PI) : 0;
+    const strides = walking() ? Math.sin(walk.share * Math.PI) : 0;
     const bob = Math.sin(walk.share * Math.PI * 14) * 0.035 * strides;
     frameCamera(camera, framing, viewNow(), sway.value, bob);
     placeThings();

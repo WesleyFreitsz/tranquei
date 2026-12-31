@@ -328,13 +328,12 @@ function pocketThings(house: Group): Group[] {
   house.add(bench);
 
   const key = new Group();
-  const tag = keyTag();
-  tag.position.set(0, -0.155, 0.02);
-  tag.rotation.z = -0.5;
-  key.add(keyBow(), tag);
-  add(key, new BoxGeometry(0.032, 0.25, 0.024), brass(), [0, 0.17, 0.01]);
-  add(key, new BoxGeometry(0.08, 0.035, 0.022), brass(), [0.05, 0.27, 0.01]);
-  add(key, new BoxGeometry(0.06, 0.03, 0.022), brass(), [0.04, 0.21, 0.01]);
+  const bow = keyBow();
+  bow.position.y = 0.09;
+  key.add(bow);
+  add(key, new BoxGeometry(0.032, 0.25, 0.024), brass(), [0, 0.26, 0.01]);
+  add(key, new BoxGeometry(0.08, 0.035, 0.022), brass(), [0.05, 0.36, 0.01]);
+  add(key, new BoxGeometry(0.06, 0.03, 0.022), brass(), [0.04, 0.3, 0.01]);
 
   const wallet = new Group();
   const leather = paint('#6d3a22', { roughness: 0.6 });

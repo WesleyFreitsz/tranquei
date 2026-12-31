@@ -56,7 +56,7 @@ h2:focus {
 }
 
 :focus-visible {
-  outline: 3px solid var(--sun);
+  outline: 3px solid var(--focus, #ffc25e);
   outline-offset: 3px;
 }
 
